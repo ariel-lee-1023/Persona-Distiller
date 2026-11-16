@@ -1,5 +1,17 @@
 # Changelog
 
+## Source-based topic module allocation
+
+- Remove the universal 6,000 topic-module ceiling from current guidance, the budget
+  calculator and schema descriptions. Reject the retired `CEILING` coefficient so old
+  configuration cannot silently restore it.
+- Retain the optional historical formula as an uncapped diagnostic estimate; its bounded
+  counts and floor/recut flags do not determine prose acceptance or force content removal.
+- Require source-linked allocations with explicit units, necessary cases and conditions,
+  separate unread reserves, actual measurements and distinct allocation/implementation status.
+  Keep runtime loading costs separate; preserve historical records and existing personas.
+
+
 ## Direct statements in C-series references
 
 - Require topic/source reference bodies to state supported views and reasoning directly,

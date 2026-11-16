@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Cluster-module budget (Stage 4).
+"""Optional cluster-module diagnostic estimate (Stage 4).
 
-Sizes each `clusters/*.md` module the way `scoring.md` sizes the core: from what
-actually survived curation, not from a flat band. A band is a guess that a rich
-cluster under-uses and a thin one is invited to pad, and it gets worse as the
-corpus gets better -- because the cost of fencing a module off from its siblings
-scales with how many siblings there are.
+This legacy calibration estimates space from retained constructs and evidence.
+It does not set the final allocation or an acceptance limit for `clusters/*.md`.
+Record that allocation separately from the arguments, necessary cases, conditions
+and exceptions in sources actually read. Saturating count terms limit only this
+estimate; they do not limit the source-supported content a module may retain.
 
     supply = 600
            +  90 * min(n_apparatus,    12)
@@ -15,23 +15,23 @@ scales with how many siblings there are.
            +  80 +  15 * min(n_siblings, 9)
            + 400 * sqrt(words / words_firsthand)
 
-    budget = clamp(supply, 1800, 6000)
+    budget = max(1800, supply)
 
 Module length tracks conceptual density, not word count: across the calibration
 set, length correlated +0.82 with retained fragments and +0.70 with the cluster's
 own constructs, but only +0.30 with cluster word count. The mass term is a damped
 corrective, never the driver.
 
-Two flags matter more than the number:
+The flags are editorial review signals, not automatic rejection or splitting:
 
-  FLOOR  supply < 1800 -- the cluster has not earned a module. Fold it into its
-         nearest sibling, or demote its material to episodic.md. Do not pad.
-  RECUT  n_apparatus > 12 or n_moves > 12 -- the cluster needs a new cut.
-         Re-cut it at Stage 1 with segment.py. Do not buy the space back by
-         deleting evidence.
+  FLOOR  supply < 1800 -- inspect whether the material needs its own module,
+         belongs with a sibling, or is episodic evidence. Do not pad.
+  RECUT  n_apparatus > 12 or n_moves > 12 -- inspect whether distinct periods,
+         domains or registers justify a new cut. Count overflow is not proof.
   SPLIT_IN_MODULE  the same overflow, but registers > 1 and shared_domain is true.
-         Keep one module, declare an internal A/B register split and a no-pooling
-         header, then give style guidance separately for each register.
+         Consider an internal register split if the source supports it.
+
+Never delete necessary evidence just to match the estimate or a review flag.
 
 Registers cost 220 tokens for each register after the first, capped at three. The
 cost pays for the declared split, no-pooling fence, and duplicated style guidance.
@@ -43,8 +43,8 @@ command line. Writes a `cluster_budgets` array shaped for scores.json with
 --json.
 
 Calibration: ten modules, one 630k-word corpus. Mean error 3.8%, max 6.0%
-against hand-written lengths. Structure settled, coefficients provisional --
-record realised sizes so the next calibration has more than one corpus.
+against hand-written lengths. These are historical calibration observations,
+not a universal sizing rule; record realised sizes for future recalibration.
 """
 
 import argparse
@@ -57,7 +57,6 @@ PROHIB_BASE = 80
 PER_SIBLING = 15
 MASS_COEF = 400
 FLOOR = 1800
-CEILING = 6000
 
 # name -> (unit price, cap)
 TERMS = {
@@ -107,7 +106,7 @@ def coefficient_set():
     return {
         "FIXED_FRAME": FIXED_FRAME, "PROHIB_BASE": PROHIB_BASE,
         "PER_SIBLING": PER_SIBLING, "MASS_COEF": MASS_COEF,
-        "FLOOR": FLOOR, "CEILING": CEILING, "SIBLING_CAP": SIBLING_CAP,
+        "FLOOR": FLOOR, "SIBLING_CAP": SIBLING_CAP,
         "REGISTER_PRICE": REGISTER_PRICE, "REGISTER_CAP": REGISTER_CAP,
         "TERMS": {name: {"price": price, "cap": cap} for name, (price, cap) in TERMS.items()},
     }
@@ -115,13 +114,16 @@ def coefficient_set():
 
 def apply_coefficients(path):
     """Override recognised module constants and return the source label."""
-    global FIXED_FRAME, PROHIB_BASE, PER_SIBLING, MASS_COEF, FLOOR, CEILING, SIBLING_CAP
+    global FIXED_FRAME, PROHIB_BASE, PER_SIBLING, MASS_COEF, FLOOR, SIBLING_CAP
     global REGISTER_PRICE, REGISTER_CAP, TERMS
     with open(path, encoding="utf-8") as fh:
         values = json.load(fh)
     if not isinstance(values, dict):
         raise ValueError("coefficient file must contain a JSON object")
-    scalar_names = ("FIXED_FRAME", "PROHIB_BASE", "PER_SIBLING", "MASS_COEF", "FLOOR", "CEILING",
+    if "CEILING" in values:
+        raise ValueError("CEILING has been removed; delete this key and record the final "
+                         "module allocation from source content separately")
+    scalar_names = ("FIXED_FRAME", "PROHIB_BASE", "PER_SIBLING", "MASS_COEF", "FLOOR",
                     "SIBLING_CAP", "REGISTER_PRICE", "REGISTER_CAP")
     overridden = []
     for name in scalar_names:
@@ -154,7 +156,7 @@ def apply_coefficients(path):
 
 
 def compute(counts, words, words_firsthand, n_siblings, registers=1):
-    """Return supply, budget, breakdown, floor and overflow flags for one module."""
+    """Return an uncapped diagnostic budget and editorial review flags."""
     registers = min(max(int(registers), 1), int(REGISTER_CAP))
     breakdown = {"fixed_frame": FIXED_FRAME}
     supply = FIXED_FRAME
@@ -183,7 +185,7 @@ def compute(counts, words, words_firsthand, n_siblings, registers=1):
     supply += register_cost
 
     supply = round(supply)
-    budget = max(FLOOR, min(supply, CEILING))
+    budget = max(FLOOR, supply)
     floor_triggered = supply < FLOOR
     recut = any(int(counts.get(t, 0)) > TERMS[t][1] for t in RECUT_TERMS)
     return supply, budget, breakdown, floor_triggered, recut, registers
@@ -205,10 +207,11 @@ def load_spec(path):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Cluster-module budget (Stage 4). Formula and counting rules: references/scoring.md",
+        description="Optional cluster-module diagnostic estimate. Formula and counting rules: references/scoring.md",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="A cluster below the 1800 floor should be folded into a sibling module or\n"
-        "demoted to episodic.md -- never padded up to it.",
+        epilog="The estimate and flags do not set a module's final size or acceptance.\n"
+        "Allocate from arguments, cases and conditions in sources actually read;\n"
+        "record the allocation separately. Do not pad or delete evidence to fit the estimate.",
     )
     ap.add_argument("spec", nargs="?", help="JSON spec file; omit to use --single")
     ap.add_argument("--single", action="store_true", help="score one cluster from the flags below")
@@ -223,7 +226,7 @@ def main():
     ap.add_argument("--shared-domain", action="store_true", help="topic domain is shared, allowing SPLIT_IN_MODULE on overflow")
     ap.add_argument("--coefficients", help="JSON file overriding calibration constants")
     ap.add_argument("--emit-coefficients", action="store_true", help="print the active calibration constants as JSON")
-    ap.add_argument("--json", metavar="OUT", help="write a scores.json 'cluster_budgets' array here")
+    ap.add_argument("--json", metavar="OUT", help="write diagnostic estimates as a scores.json 'cluster_budgets' array")
     ap.add_argument("--example", action="store_true", help="print an example spec and exit")
     args = ap.parse_args()
 
@@ -306,6 +309,7 @@ def main():
 
     width = max(len(r["cluster_id"]) for r in rows)
     width = max(width, 7)
+    print("Diagnostic estimates only; allocate final module size separately from read source content.")
     print("%-*s %8s %8s %16s   %s" % (width, "cluster", "supply", "budget", "verdict", "breakdown"))
     print("coefficients source: %s" % coefficients_source)
     if coefficient_overrides:
@@ -325,9 +329,9 @@ def main():
         print()
     for r in floored:
         print(
-            "FLOOR  %s: supply %d < %d. This cluster has not earned a module.\n"
-            "       Fold it into its nearest sibling module, or demote its material to\n"
-            "       episodic.md. Do not pad it up to the floor."
+            "FLOOR  %s: supply %d < %d. Review whether a separate module is useful.\n"
+            "       A sibling subsection or episodic evidence may fit the source better.\n"
+            "       This flag does not reject a module; do not pad to the estimate."
             % (r["cluster_id"], r["supply"], FLOOR)
         )
     for r in split_in_module:
@@ -336,9 +340,9 @@ def main():
             for t in RECUT_TERMS if r["counts"][t] > TERMS[t][1]
         ]
         print(
-            "SPLIT_IN_MODULE  %s: %s. The shared topic has %d registers.\n"
-            "                 Keep one module, declare an internal A/B register split with a\n"
-            "                 no-pooling header, and give separate style guidance for each."
+            "SPLIT_IN_MODULE  %s: %s. The supplied metadata identifies %d registers.\n"
+            "                 Consider an internal split with separate style guidance and\n"
+            "                 a no-pooling header if the source supports that distinction."
             % (r["cluster_id"], "; ".join(over), r["counts"]["registers"])
         )
     for r in recut:
@@ -348,9 +352,9 @@ def main():
             if r["counts"][t] > TERMS[t][1]
         ]
         print(
-            "RECUT  %s: %s. The cluster is carrying two registers.\n"
-            "       Re-cut it at Stage 1 with segment.py by period or theme. Do not buy\n"
-            "       the space back by deleting evidence."
+            "RECUT  %s: %s. Review periods, domains and registers before choosing a split.\n"
+            "       Count overflow alone does not establish a boundary. Do not delete\n"
+            "       necessary evidence to fit the diagnostic estimate."
             % (r["cluster_id"], "; ".join(over))
         )
 
@@ -358,8 +362,9 @@ def main():
         worst = max(r["budget"] for r in rows)
         print()
         print(
-            "Runtime load, not package size: one module loads at a time (two on a close\n"
-            "secondary ranking). Worst case = core_budget + 2 x %d + voice.md + frameworks.md."
+            "Formula-only load estimate for two topic modules:\n"
+            "core_budget + 2 x %d + voice.md + frameworks.md.\n"
+            "Use measured final files to report actual loading cost."
             % worst
         )
 

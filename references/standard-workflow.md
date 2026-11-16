@@ -12,6 +12,12 @@ and, for existing personas, [migration.md](migration.md). Preserve supported con
 contextualize overbroad rules. Source claims do not need a numerical research admission
 score. No automatic register certification, held-out experiment or comparator expansion.
 
+Before writing or resizing topic/source modules, record their
+[source-based allocation](scoring.md#source-based-module-allocation) within the existing reading
+boundary. Compare the actual prose in the same unit, including necessary conditions and cases;
+record justified deviations and loading costs separately. Formula saturation is not a module
+ceiling, and a completed allocation is not a completed content revision.
+
 Before assessment, add the corpus-derived default-language rule immediately after the
 title, then the required activation entry, following the output template. Check the named
 language against the actual distilled editions or explicit user choice; reconcile host

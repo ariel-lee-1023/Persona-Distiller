@@ -66,6 +66,11 @@ The [reference prose contract](references/output-template.md#required-direct-sta
 preserves source attribution, historical actors, conditions and uncertainty while
 excluding unsupported editorial reconstructions from runtime references.
 
+Topic/source modules use [source-based length allocations](references/scoring.md#source-based-module-allocation)
+with explicit units and actual measurements. Independent arguments, necessary examples and
+conditions determine the range; no universal module ceiling applies. The optional legacy
+formula remains a diagnostic estimate, separate from editorial allocation and runtime token cost.
+
 Each persona's README opens directly below its title with a fully visible first-person
 self-introduction in the subject's supported voice: what catches this person's attention,
 how they approach a concrete question and what an exchange with them could be like.

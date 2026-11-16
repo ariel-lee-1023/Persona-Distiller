@@ -210,9 +210,9 @@ Use it to:
 - **Set the core's ceiling** — `total_tokens`, `n_clusters`, `firsthand_ratio`, and the number of
   periods in `temporal_spread` pick the ceiling row in the Stage 3 core-budget computation
   (`scoring.md`). Get these right here; Stage 3 does not recompute them.
-- **Size the cluster-module budget** — `n_registers` enters the Stage 4 cluster formula, so a
-  multi-register corpus is granted the room its extra voice work needs instead of being squeezed
-  into a single-voice allowance. It is written by Pass A0, not guessed here.
+- **Inform optional module diagnostics** — `n_registers` enters the historical Stage 4 estimate;
+  it is written by Pass A0, not guessed here. The estimate does not cap prose. Determine actual
+  topic-module length through [source-based allocation](scoring.md#source-based-module-allocation).
 
 ## Handoff to Stage 2
 

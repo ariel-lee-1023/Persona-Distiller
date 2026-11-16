@@ -139,7 +139,7 @@
     "standing_budgets": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Computed sizes for the two standing modules. They were previously the only sized artifacts in the package with no formula behind them, so they were written to whatever length the material happened to run to — which meant the richest corpora got the thinnest relative treatment of exactly the material that most needed room. Floor 2,000, ceiling 7,000 for both; both saturate below their ceiling for the same reason the cluster formula does, so the ceiling only ever catches a hand-written overrun. A standing module below the floor is written anyway — unlike a cluster, there is nowhere else for it to go — but the shortfall is recorded.",
+      "description": "Optional research estimates for the two standing modules, retaining their existing floor 2000 and ceiling 7000. These separate formulas do not impose a ceiling on topic/source modules. A standing module below the floor is written without padding, and the shortfall is recorded.",
       "properties": {
         "frameworks": {
           "$ref": "#/$defs/standingBudget"
@@ -156,7 +156,7 @@
     },
     "cluster_budgets": {
       "type": "array",
-      "description": "Stage 4 sizing for the clusters/*.md modules — one entry per cluster considered for a module, including any the floor rejected. Recording the rejections is the point: it turns 'this cluster did not earn a module' into an auditable decision rather than an omission. Formula and counting rules in scoring.md; compute with scripts/cluster_budget.py.",
+      "description": "Optional historical formula diagnostics for topic/source modules, one entry per considered cluster. These estimates do not set final length or reject modules. Record source-based allocations, their units, coverage and actual implementation separately in provenance or a linked maintainer record; see scoring.md.",
       "items": {
         "type": "object",
         "required": [
@@ -178,12 +178,12 @@
           "supply": {
             "type": "integer",
             "minimum": 0,
-            "description": "600 + 90·min(n_apparatus,12) + 90·min(n_moves,12) + 85·min(n_applications,8) + 30·min(n_fragments,24) + 80 + 15·min(n_siblings,9) + 220·max(n_registers-1,0) + 400·sqrt(words/words_firsthand). Saturates near 5,215, deliberately below the ceiling, so the ceiling only ever catches a hand-written overrun."
+            "description": "600 + 90·min(n_apparatus,12) + 90·min(n_moves,12) + 85·min(n_applications,8) + 30·min(n_fragments,24) + 80 + 15·min(n_siblings,9) + 220·max(n_registers-1,0) + 400·sqrt(words/words_firsthand), using the recorded coefficient set. Saturation reflects bounded calibration inputs, not a maximum supported module length."
           },
           "budget": {
             "type": "integer",
             "minimum": 0,
-            "description": "clamp(supply, 1800, 6000). The rendered module is measured against this in token_count.py tokens, ±10% tolerance."
+            "description": "Legacy field name for max(supply, 1800), an optional diagnostic estimate with no upper clamp. It is not a source-based allocation or prose acceptance limit. Keep its token_count.py unit and constants separate from any editorial word/character range."
           },
           "counts": {
             "type": "object",
@@ -235,12 +235,12 @@
           },
           "floor_triggered": {
             "type": "boolean",
-            "description": "True when supply fell below 1800. The floor decides whether the cluster earns a module at all, and is never a padding target: fold it into its nearest sibling module, or demote its concrete attested material (events, not concepts or expression) to fidelity-ledger/episodic.md."
+            "description": "True when diagnostic supply is below the configured floor (default 1800). Review module placement; do not pad or reject source-supported content solely because of the flag."
           },
           "floor_resolution": {
             "type": "string",
             "minLength": 1,
-            "description": "Required in practice when floor_triggered is true: which sibling absorbed it, or that it went to fidelity-ledger/episodic.md, and why."
+            "description": "Editorial decision after reviewing a low-supply flag: retain with a source-based rationale, fold into a related topic, or route concrete events to transworld-identity/episodic.md. Concepts and expression are not episodic material."
           },
           "verdict": {
             "type": "string",
@@ -250,12 +250,12 @@
               "RECUT",
               "SPLIT_IN_MODULE"
             ],
-            "description": "The sizing outcome. OK: write it. FLOOR: supply below 1,800 — the cluster did not earn a module; fold it into its nearest sibling or demote its concrete attested material to fidelity-ledger/episodic.md. RECUT: overloaded AND its material spans more than one topic domain — a segmentation signal, so it goes back to Stage 1 with segment.py. SPLIT_IN_MODULE: overloaded but its material is one topic domain carried in two registers — recutting would separate a subject from itself, so keep one module and split it internally with a no-pooling header. Never buy the space back by deleting evidence."
+            "description": "Historical name for a formula diagnostic: OK, FLOOR, RECUT or SPLIT_IN_MODULE. Inspect source evidence before any structural change. High counts do not prove multiple registers or force a split; a coherent module may retain a larger source-based allocation."
           },
           "verdict_note": {
             "type": "string",
             "minLength": 1,
-            "description": "Required in practice for any verdict other than OK: what was decided and why. For SPLIT_IN_MODULE, which registers and where the internal boundary falls."
+            "description": "When acting on or overriding a non-OK diagnostic, record the source-based decision and any structural boundary. The diagnostic alone does not determine content acceptance."
           },
           "recut_flagged": {
             "type": "boolean",
@@ -265,15 +265,15 @@
           "actual": {
             "type": "integer",
             "minimum": 0,
-            "description": "Realised module size once written. Optional and worth recording: the coefficients are calibrated on a single corpus, so realised-vs-budget pairs are all a future recalibration has to work from."
+            "description": "Rendered full-module size in the recorded token_count.py estimate, for calibration and load planning. Compare prose acceptance against the separately recorded source-based allocation using its own declared unit."
           },
           "split_in_module_flagged": {
             "type": "boolean",
-            "description": "Written by cluster_budget.py alongside `verdict`. True when the overflow was resolved as an internal split rather than a re-cut."
+            "description": "True when count overflow plus supplied register/domain metadata suggests an internal split for review. It does not record an implemented or source-verified structural decision."
           },
           "shared_domain": {
             "type": "boolean",
-            "description": "Whether the cluster's material sits in one topic domain. This is the variable the RECUT/SPLIT_IN_MODULE decision turns on: an overloaded cluster spanning two domains was mis-segmented and belongs back at Stage 1, while an overloaded cluster in one domain carried in two registers must not be re-cut — that would separate a subject from itself. Check it against n_applications rather than by impression."
+            "description": "Supplied metadata indicating whether the material shares entry-situations in one topic domain. Together with count/register diagnostics it suggests a review route; actual source evidence and loading needs determine whether to keep, split internally or re-cut the module."
           },
           "coefficients_source": {
             "type": "string",

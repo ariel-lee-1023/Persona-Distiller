@@ -185,12 +185,31 @@ Never top the core up with `stable_style` material to reach the floor. It would 
 and it is precisely the failure mode this whole design exists to prevent: a core that is fluent,
 correctly sized, and reads like anyone.
 
-## The cluster-module budget is computed too
+## Source-based module allocation
 
-The core is not the only artifact that needs a size. Each `clusters/*.md` module needs one as well,
-and for the same reason: a flat band is a guess that a rich cluster under-uses and a thin one is
-invited to pad. Compute these after the demotion decisions are made — a cluster module's budget is a
-function of what was routed *to* it.
+For standard builds and upgrades, size each topic/source module from the material actually
+read: independent arguments, necessary cases, conditions, counterexamples and temporal scope.
+There is no universal numeric ceiling for these modules. Source length alone does not determine
+the allocation, and an existing draft's length does not justify its own allowance.
+
+Record the allocation in existing provenance or a linked maintainer record under
+`transworld-identity/`: the source locators and reading boundary, substantive units and their
+necessary examples/conditions, a reasoned range per unit, and the module total. State the unit
+and counting method explicitly; keep body text separate from headings and source indexes.
+Reserve unread candidate material separately and activate it only after reading confirms a
+necessary addition. A chapter/title map is navigation, not evidence of full coverage.
+
+Compare the rendered module using the same counting method. Remove repeated explanations,
+preserve distinct causal mechanisms and qualifying conditions, and record justified deviations.
+A lower planning bound is not a padding quota; a longer necessary argument calls for a documented
+allocation revision, not deletion to fit a generic limit. A total inside the range does not prove
+that every required unit is present. Report allocation completion and prose implementation
+separately. Record token estimates for actual loading costs separately from editorial length.
+
+The following formula is an **optional diagnostic estimate**, retained for comparison with
+historical runs. Its bounded input counts and single-corpus calibration cannot determine the
+final allocation. Neither its floor, saturation nor a `RECUT` flag establishes that evidence
+must be dropped or a module split; inspect the actual source and routing needs first.
 
 ### What actually drives a module's size
 
@@ -214,7 +233,7 @@ supply_c = 600                                    # fixed frame: header block, o
          |                                        #   and a second column of style guidance (cap 3)
          + 400 × sqrt(words_c / words_firsthand)  # damped corpus-mass corrective
 
-module_budget_c = clamp(supply_c, floor = 1,800, ceiling = 6,000)
+diagnostic_estimate_c = max(supply_c, 1,800)  # legacy JSON field: budget; no upper clamp
 ```
 
 Counting rules, so these are read off Stage 2/3 artifacts rather than invented at write time:
@@ -236,58 +255,42 @@ three-cluster persona needs almost none of that. **The separation cost scales wi
 siblings, not with the cluster's own size**, which is exactly why a flat band gets worse as the
 corpus gets better.
 
-Run `scripts/cluster_budget.py` rather than computing by hand; it also raises the floor and re-cut
-flags below.
+Use `scripts/cluster_budget.py` to reproduce this optional estimate and its diagnostic flags.
+It does not set or validate the source-based allocation. Legacy coefficient files containing
+`CEILING` are rejected; remove that key rather than replacing it with a larger fixed limit.
 
-### The floor (1,800) decides whether the cluster gets a module at all
+### Low supply and count saturation are review signals
 
-This is the question `output-template.md`'s "one file per high-value source cluster" never defined.
-Below 1,800 the cluster cannot carry a module that is more than a summary. Do **not** pad it. Either:
+`FLOOR` means the formula's supply is below 1,800. Review whether this material needs a separate
+module or belongs with a related topic. Do not pad to the estimate, and do not remove a useful
+source module solely because of this flag. Concrete attested events may belong in
+`transworld-identity/episodic.md`; concepts and expression do not belong there.
 
-1. **Fold it into its nearest sibling module** as a subsection, if they share a register or period; or
-2. **Demote its concrete, attested material to `transworld-identity/episodic.md`** (events, not concepts
-   or expression — see `output-template.md`'s episodic scope) and let the core, `frameworks.md`, and
-   `voice.md` carry what mattered.
+The default formula still saturates because its input counts are capped. That is a limitation
+of the diagnostic, not a maximum supported module length. Counts above the calibration range
+also do not prove that the material contains two registers. Inspect the evidence:
 
-A persona with six clusters and four modules is a normal, honest outcome. Six thin modules is not.
+- **RECUT candidate:** if the source supports distinct topics or periods that should be loaded
+  separately, re-cut with `segment.py`; preserve the relevant evidence in the new modules.
+- **SPLIT_IN_MODULE candidate:** if distinct registers address the same entry-situations,
+  keep one topic module with an internal split, separate style guidance and an explicit
+  no-pooling rule. `--registers 2 --shared-domain` reports this candidate and prices its frame.
+- **Keep one coherent module:** if the retained arguments, cases and conditions belong together,
+  record their source-based allocation without treating formula saturation as an overrun.
 
-### Cap saturation is a re-cut signal, not a trim signal
-
-The formula saturates around **5,215** — deliberately below the 6,000 ceiling, the same relationship
-the core's supply has to its own ceiling. So the ceiling only ever catches a hand-written overrun,
-and the interesting signal is elsewhere: if `n_apparatus > 12` or `n_moves > 12`, the cluster is
-carrying **two registers**. Never buy the space back by deleting evidence — that treats the symptom
-(a fat file) and leaves the cause in place.
-
-There are two legitimate fixes, and the choice between them turns on a single question: **do the
-two registers cover the same topic domain?**
-
-- **No — RECUT.** The cluster spans two domains as well as two registers, and the boundary drifted.
-  Go back to Stage 1 and re-cut with `segment.py` by period or theme. This is the default.
-- **Yes — SPLIT_IN_MODULE.** Two registers, one domain: the same subject matter handled in a
-  written register in one source and a spoken one in another. Re-cutting here is the wrong
-  instrument, because the two halves would each need the full prohibition frame against all the
-  same siblings, and fencing cost is the term that grows fastest with sibling count. Instead the
-  module stays one file and declares the split internally: a header naming both registers with the
-  measurements that distinguish them, an explicit line that the two sets of statistics must never
-  be pooled, and style guidance listed separately per side. Pass `--registers 2 --shared-domain` to
-  `scripts/cluster_budget.py`, which prices the extra frame and reports the verdict as
-  `SPLIT_IN_MODULE` instead of `RECUT`.
-
-"Same topic domain" is checked against the cluster's `n_applications`, not against intuition: if
-the two sides answer the same entry-situations, it is one domain.
+The script's `verdict` is a historical diagnostic field name, not a content acceptance decision.
 
 ### Report the runtime load, not the package size
 
-The `clusters/` directory's total is not a constraint; modules load one at a time. What matters is
-the worst-case weight of a single exchange:
+Measure the rendered core, full voice/frameworks and the topic modules that can load together
+using the declared token counter. For a router that loads at most two topic modules, report the
+standing files plus the largest two distinct modules (or the sole module if there is only one).
+A different routing contract needs its own load scenario. The directory total and the script's
+formula-only estimate are not an actual context measurement or host limit.
 
-```
-loaded_worst_case = core_budget + 2 × max(module_budget) + voice.md + frameworks.md
-```
-
-Two modules because a close secondary ranking may load one. Record this line in
-`transworld-identity/provenance.md` alongside the core budget.
+Record the load scenario and counter in `transworld-identity/provenance.md`. Keep real host/context
+limits explicit and separate from editorial allocation; resolve an observed loading conflict by
+revisiting routing or structure while preserving source-supported reasoning.
 
 ## The standing modules are computed too
 
@@ -331,12 +334,10 @@ supply_v = 600                                    # §0 frame + §11 measurement
 voice_budget = clamp(supply_v, floor = 2,000, ceiling = 7,000)
 ```
 
-Both clamp to the same range, and both saturate below their ceiling (5,000 and 5,190) for the same
-reason the cluster formula does: the ceiling should only ever catch a hand-written overrun, never a
-legitimately rich module.
+These separate, optional research formulas retain their existing range and saturate below it
+(5,000 and 5,190). They do not impose a ceiling on topic/source modules.
 
-The floor here means something different from the cluster floor. A cluster below its floor does not
-get a module at all. A standing module below 2,000 gets written anyway — there is nowhere else for
+A standing module below 2,000 gets written anyway — there is nowhere else for
 its material to go — but the shortfall is a finding: it means the corpus supports very little
 apparatus, or very little measurable expression, and that belongs in the coverage report and in the
 package's negative-space section rather than being padded out of sight.
@@ -362,14 +363,14 @@ cannot.
 
 **Recording a run so the next calibration has something to work with.** Guessed coefficients only
 stop being guesses if runs are recorded, and a run is only comparable if the constants it used are
-recorded with it. Every run therefore writes three things into `transworld-identity/provenance.md` §1
+recorded with it. A run using these optional estimates writes three things into `transworld-identity/provenance.md` §1
 and §3:
 
 1. The **coefficient set actually used** — `python3 scripts/cluster_budget.py --emit-coefficients`
    dumps it as JSON. A run that overrode constants with `--coefficients FILE` records the override
    and the reason.
 2. The **tokenizer constants** from `scripts/token_count.py`, since every budget is denominated in
-   its output.
+   its output; editorial allocations using another unit remain separate.
 3. The **realised sizes** of every module beside its computed budget — the residual, per module, is
    the entire dataset. Without it a package contributes nothing to the next fit.
 
