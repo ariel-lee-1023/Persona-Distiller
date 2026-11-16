@@ -45,55 +45,52 @@
       "type": "object",
       "required": [
         "supply",
-        "ceiling",
-        "ceiling_rule",
         "budget",
-        "floor_triggered",
         "counts"
       ],
       "additionalProperties": false,
-      "description": "The computed core size and its inputs. The core budget is a function of surviving diagnostic material, not a constant — recording it here is what makes the size reproducible and reviewable. See scoring.md for the formula.",
+      "description": "Optional historical core diagnostic estimate and its inputs, not a final allocation or acceptance limit. Record current source-based allocation, explicit units and implementation status in provenance or a linked maintainer record.",
       "properties": {
         "supply": {
           "type": "integer",
           "minimum": 0,
-          "description": "2,200 + 250·min(n_cost_refusal,6) + 180·min(n_projectible,7) + 200·min(n_procedure,5) + 150·min(n_verdict,8) + 140·min(n_interactional,5) + 120·min(n_variation,4). Saturates near 8,340. Preoccupation and stable style contribute nothing — they fill space the diagnostics earned. A procedure costs more per element than a refusal because it must be written as an ordered move with its precondition attached and feeds a routing row; a verdict costs less because verdicts amortise — the first pays for the section and the lookup convention, each additional one is a line."
+          "description": "Historical count formula in scoring.md, using the recorded coefficients. Bounded counts constrain the diagnostic, not the amount of source-supported content a core may retain."
         },
         "ceiling": {
           "type": "integer",
-          "enum": [
-            4000,
-            6000,
-            7500
-          ],
-          "description": "The corpus ceiling from coverage_map.json, first matching row wins: 4000 if firsthand_ratio < 0.50, or total_tokens < 50k, or n_clusters < 4; 6000 if total_tokens < 250k or n_clusters < 9; else 7500. The two richer rows moved up by 500 and 1,000 in 3.0 to absorb the slots the core template made mandatory — the axis, the three-part question-reading procedure, the vocabulary throttle, the stop condition, and a loading contract that grew from four lines to five parts. The thin-corpus row did not move: a corpus that cannot support the diagnostics does not get more room to say so in."
+          "description": "Historical numeric ceiling retained for old-record compatibility only. No current core length limit; omit from new records.",
+          "minimum": 0,
+          "deprecated": true
         },
         "ceiling_rule": {
           "type": "string",
           "minLength": 1,
-          "description": "Which ceiling row matched, e.g. 'firsthand_ratio<0.50' or 'total_tokens<250k'. First match wins."
+          "description": "Historical rule label retained for old-record compatibility only; omit from new records.",
+          "deprecated": true
         },
         "budget": {
           "type": "integer",
           "minimum": 0,
-          "description": "clamp(supply, 3000, ceiling). Measured against the rendered SKILL.md including frontmatter, in tokens counted by scripts/token_count.py, ±10% tolerance. Word counts are not a substitute — the token-to-word ratio differs by roughly a factor of two between an English and a Chinese package."
+          "description": "Legacy field name for max(supply, 3000), an optional token-count diagnostic with no upper clamp or acceptance band. Final core length comes from the source-based allocation in its declared unit."
         },
         "floor_triggered": {
           "type": "boolean",
-          "description": "True when supply fell below the 3000 floor. Re-examine failed class admission evidence and upstream extraction; if evidence remains thin, ship reduced scope and log the shortfall. Never pad with stable style."
+          "description": "Optional review signal when diagnostic supply is below 3000. It does not establish insufficient evidence or require padding, deletion, research expansion or scope reduction."
         },
         "floor_resolution": {
           "type": "string",
-          "description": "Required in practice when floor_triggered is true: which of the three floor steps resolved it, or that the core shipped reduced-scope. Mirrors the note in fidelity-ledger/provenance.md."
+          "description": "If the low diagnostic prompted review, record the source-based finding and any editorial action; length alone does not determine scope."
         },
         "over_ceiling": {
           "type": "boolean",
-          "description": "True when supply exceeded the ceiling. This is a relocation trigger, not a trimming licence: work down the five-step ladder in scoring.md (verdict roll-up, apparatus definitions, per-cluster applications, evidence fragments, expression detail), and never touch the never-relocate list — the axis, the guard, the stop condition, the vocabulary throttle, or any cost-refusal. If it still does not fit, the ceiling row is wrong for this corpus or the curation kept too much."
+          "description": "Historical comparison result only; it does not trigger current deletion, relocation or rejection.",
+          "deprecated": true
         },
         "over_ceiling_resolution": {
           "type": "string",
           "minLength": 1,
-          "description": "Required in practice when over_ceiling is true: which rungs of the relocation ladder were used and where the material went. Relocation is not deletion, and the destination is the part that has to be recoverable."
+          "description": "Historical editorial decision retained without changing its original scope; not required for new allocations.",
+          "deprecated": true
         },
         "counts": {
           "type": "object",
@@ -104,7 +101,7 @@
             "variation"
           ],
           "additionalProperties": false,
-          "description": "Survivor counts by class feeding the supply term, before the budget decides how many are actually written into the core.",
+          "description": "Inputs to the optional diagnostic formula, not quotas deciding what is permitted in the core.",
           "properties": {
             "cost_refusal": {
               "type": "integer",
@@ -139,7 +136,7 @@
     "standing_budgets": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Optional research estimates for the two standing modules, retaining their existing floor 2000 and ceiling 7000. These separate formulas do not impose a ceiling on topic/source modules. A standing module below the floor is written without padding, and the shortfall is recorded.",
+      "description": "Optional historical diagnostics for frameworks and voice, each max(supply, 2000) with no upper clamp. Current source-based allocations, units and actual implementation are recorded separately; these estimates do not impose length or acceptance limits.",
       "properties": {
         "frameworks": {
           "$ref": "#/$defs/standingBudget"
@@ -524,16 +521,16 @@
         "supply": {
           "type": "integer",
           "minimum": 0,
-          "description": "From the per-module formula in scoring.md."
+          "description": "Optional historical per-file formula in scoring.md; bounded input counts do not cap source-supported prose."
         },
         "budget": {
           "type": "integer",
           "minimum": 0,
-          "description": "clamp(supply, 2000, 7000)."
+          "description": "Legacy field name for max(supply, 2000), an optional diagnostic with no upper clamp. It is not the file's source-based allocation or an acceptance limit."
         },
         "floor_triggered": {
           "type": "boolean",
-          "description": "True when supply fell below 2,000. Not a padding target: it means the corpus did not support a standing module of normal size, and the coverage report should say so."
+          "description": "Optional review signal below the conventional 2000 diagnostic floor; no padding requirement, rejection or automatic coverage conclusion."
         },
         "realised": {
           "type": "integer",

@@ -1,6 +1,7 @@
 # Stage 3: class-specific admission and ranking
 
-This numerical admission and budgeting protocol is optional research guidance.
+The numerical admission rules and formula diagnostics here are optional research guidance.
+Source-based allocation applies to all builds; it does not require these diagnostics.
 Standard production uses [situated-evidence.md](situated-evidence.md) and the bounded
 [recognition protocol](recognition-protocol.md); it does not need transfer or register
 certification metrics to retain source-supported conditional guidance. Missing research
@@ -69,144 +70,79 @@ unresolved evidence weakens the instruction. Ranking cannot settle contradiction
 
 Scores across classes do not measure the same thing and must not be compared as
 one universal scalar. `retain` means eligible for the package, not automatically
-placed in the core. Assemble within the budgets below, preserving execution order,
-conditions and temporal distinctions. Pure stable-style elements occupy at most
-20% of core elements; surplus eligible style belongs in `voice.md`. A thin corpus
-calls for more evidence or a narrower persona, never threshold exceptions or padding.
+placed in the core. Assemble according to the source-based allocations below, preserving
+execution order, conditions and temporal distinctions. Keep the core's sound orientation concise
+and place detailed expressive guidance in `voice.md`; no fixed percentage decides that boundary.
+A thin corpus calls for a scope review within the authorized reading boundary, never threshold
+exceptions, automatic research expansion or padding.
 
-## The core budget is computed, not fixed
+## Core and standing-file responsibilities
 
-A flat cap is the wrong instrument. The core's job is to carry fingerprints, so its size should
-track **how much diagnostic material actually survived curation**, bounded by **what the corpus can
-honestly support** — not by a constant that a rich corpus under-uses and a thin one invites padding
-to reach. Compute the budget after the survivor set is ranked and before you fill it.
+Allocate the generated `SKILL.md`, `frameworks.md` and `voice.md` from the source-supported
+content each must carry. None has a fixed or corpus-tier numeric ceiling. Apply the same
+[source-based allocation method](#source-based-module-allocation) as topic/source modules,
+with these different responsibilities:
 
-**Step 1 — supply term.** Count survivors slated for the core by class (`n_*` are counts of
-survivors of that class, before the budget decides how many are actually written):
+| file | material that earns space |
+| --- | --- |
+| `SKILL.md` | activation/loading and language rules, question-reading procedures, characteristic priorities and costly commitments, necessary conditions, and routing that keeps these usable |
+| `frameworks.md` | concept definitions, causal relationships, executable procedures, conditional judgments, competing cases and limits needed to reason with them |
+| `voice.md` | supported explanatory and interactional habits, audience/register differences, expressive range, contrasts and conditions needed to preserve those differences |
+
+Remove duplicated explanation and give each substantial treatment a clear home. Keep essential
+reasoning, commitment conditions and loading duties available where they operate. Moving detail
+between files is an editorial decision about function and retrieval, not a mandatory response to
+exceeding a number. Full voice/frameworks remain part of the default loading contract.
+
+### Optional core diagnostic
+
+For comparison with historical research records, the old count formula may still be recorded:
 
 ```
 supply = 2,200
-       + 250 × min(n_cost_refusal,  6)     # incl. standing commitments
+       + 250 × min(n_cost_refusal,  6)
        + 180 × min(n_projectible,   7)
-       + 200 × min(n_procedure,     5)     # guard, translation rule, routing rows
-       + 150 × min(n_verdict,       8)     # the roll-up costs less per entry than a rule
+       + 200 × min(n_procedure,     5)
+       + 150 × min(n_verdict,       8)
        + 140 × min(n_interactional, 5)
        + 120 × min(n_variation,     4)
+
+diagnostic_estimate = max(supply, 3,000)  # legacy field: core_budget.budget
 ```
 
-Preoccupation and stable_style contribute **nothing**. They never earn space; they fill space the
-diagnostics have already earned. Saturation is ~8,340 — a corpus that maxes every term.
+There is no upper clamp. Count saturation and the conventional floor limit the usefulness of the
+estimate; they neither reject a short core nor require padding, deletion or a scope reduction.
+Review source support directly. Firsthand ratio, source mass and cluster count describe evidence
+and coverage, not a length ceiling. Counted survivors are not a substitute for the actual allocation.
 
-The two new terms are priced differently on purpose. A procedure costs more per element than a
-refusal because it has to be written as an ordered move with its precondition attached, and the
-routing table it feeds carries a row of framing per entry. A verdict costs less because verdicts
-amortise: the first one pays for the section and the lookup convention, and each additional one is
-a line. The caps reflect what a core can carry before the reader stops finding anything —
-eight verdicts scan; twenty are a reference table and belong in `frameworks.md` §4 with only the
-roll-up in the core.
-
-**Step 2 — corpus ceiling.** From `coverage_map.json`, first matching row wins:
-
-| condition | ceiling |
-|---|---|
-| `firsthand_ratio` < 0.50 | **4,000** |
-| `total_tokens` < 50k **or** `n_clusters` < 4 | **4,000** |
-| `total_tokens` < 250k **or** `n_clusters` < 9 | **6,000** |
-| otherwise (≥250k tokens, ≥9 clusters, ≥2 periods in `temporal_spread`) | **7,500** |
-
-The two richer rows moved up by 500 and 1,000 in 3.0 to absorb the mandatory slots added to the
-core template — the axis, the three-part question-reading procedure, the vocabulary throttle, the
-stop condition, and a loading contract that grew from four lines to five parts. The thin-corpus
-rows did not move: a corpus that cannot support the diagnostics does not get more room to say so
-in.
-
-**Step 3 — clamp.**
-
-```
-core_budget = clamp(supply, floor = 3,000, ceiling)
-```
-
-Measure against the rendered `SKILL.md` including frontmatter, **in tokens counted by
-`scripts/token_count.py`**, ±10% tolerance. Record `core_budget`, its inputs, the ceiling row that
-applied, and the tokenizer constants used, at the top of `scores.json`. Word counts are not a
-substitute: the ratio of tokens to words differs by roughly a factor of two between an English and
-a Chinese corpus, so a package budgeted in words is systematically mis-sized in one direction or
-the other, and nothing in the pipeline would report it.
-
-Worked: a dialogue-rich 180k-token corpus in 11 clusters yielding 3 cost-refusals, 5 regularities,
-2 procedures, 4 verdicts, 3 interactional moves, 2 modulation patterns → supply
-2,200+750+900+400+600+420+240 = **5,510**, ceiling 6,000 → budget **5,510**. The same curation over
-a 30k-token corpus → ceiling 4,000 → budget **4,000**, and the lowest-ranked survivors go to
-references.
-
-### When supply exceeds the ceiling
-
-Class-specific admission governs Stage 3; it says nothing about Stage 4, where the material has
-already survived and the constraint is space rather than quality. Without a rule for this case a
-distiller improvises, and the improvisation is almost always the same one: compress every section
-a little. That is the worst available option — it degrades the sections that carry identification
-in order to preserve the ones that do not.
-
-Relocate in this order, stopping when the core fits:
-
-1. **`stable_style` surplus → `voice.md`.** Every style element beyond the two or three most
-   identifying ones. The 20% cap is an upper bound, not a target.
-2. **`preoccupation` beyond the first → `voice.md` §8 or the ledger.** A second preoccupation is
-   almost never doing work the first is not.
-3. **`verdict` entries beyond the roll-up → `frameworks.md` §4.** The core keeps the lookup
-   directive and the bare list of settled objects; the judgments themselves live in the module.
-   This is usually the largest single recovery available and it costs nothing at runtime, because
-   the loading contract already routes the host agent to §4 before it reasons about a named object.
-4. **Routing-table rows → the cluster module they route to.** Keep the guard, the translation rule,
-   and the highest-fan-in rows.
-5. **Only then, compress prose** — and compress within a section, never across the ladder.
-
-What may never be relocated to make room: the axis, the guard, the minimum cost-refusal, the
-vocabulary throttle, the stop condition, or any part of the loading contract. If the core still
-does not fit after step 5, the ceiling row is wrong for this corpus or the curation kept too much;
-record which, in the ledger.
-
-### The floor (3,000) is a diagnostic trigger, never a padding target
-
-If `supply` lands under 3,000, the survivor pool is too thin to embody the person at full scope. Do
-these in order — stop as soon as the pool clears:
-
-1. **Re-examine missing evidence for diagnostic classes.** Collect additional development
-   transfer, pressure or attestation evidence where the original extraction was incomplete.
-   Re-run the shared scorer; do not lower a threshold or substitute class priority for admission.
-2. **Check for under-extraction upstream.** A monologic corpus routinely yields `n_interactional`
-   = 0; that is a corpus fact, not a curation failure, and Stage 2 will not find what is not there.
-   Confirm against `dialogue_ratio` before assuming the pass was lazy.
-3. **Ship a reduced-scope core below the floor.** Narrow what the persona claims in the frontmatter
-   description, log the shortfall and the computed `supply` in `transworld-identity/provenance.md`, and
-   name it in the coverage report.
-
-Never top the core up with `stable_style` material to reach the floor. It would breach the 20% cap,
-and it is precisely the failure mode this whole design exists to prevent: a core that is fluent,
-correctly sized, and reads like anyone.
+Record the estimate's inputs and token counter only when using it. Compare prose against the
+source-based allocation in its declared unit, and measure the complete loaded file separately for
+context planning. There is no universal ±10% acceptance band. Historical `ceiling`, `ceiling_rule`
+and `over_ceiling*` fields may remain in old records; do not write them as current restrictions.
 
 ## Source-based module allocation
 
-For standard builds and upgrades, size each topic/source module from the material actually
-read: independent arguments, necessary cases, conditions, counterexamples and temporal scope.
-There is no universal numeric ceiling for these modules. Source length alone does not determine
+For standard builds, research builds and upgrades, size the core, both standing files and
+each topic/source module from the material actually read: independent arguments, procedures,
+expressive distinctions, necessary cases, conditions, counterexamples and temporal scope.
+There is no universal numeric ceiling for these runtime files. Source length alone does not determine
 the allocation, and an existing draft's length does not justify its own allowance.
 
 Record the allocation in existing provenance or a linked maintainer record under
 `transworld-identity/`: the source locators and reading boundary, substantive units and their
-necessary examples/conditions, a reasoned range per unit, and the module total. State the unit
+necessary examples/conditions, a reasoned range per unit, and the file total. State the unit
 and counting method explicitly; keep body text separate from headings and source indexes.
 Reserve unread candidate material separately and activate it only after reading confirms a
 necessary addition. A chapter/title map is navigation, not evidence of full coverage.
 
-Compare the rendered module using the same counting method. Remove repeated explanations,
+Compare each rendered file using the same counting method. Remove repeated explanations,
 preserve distinct causal mechanisms and qualifying conditions, and record justified deviations.
 A lower planning bound is not a padding quota; a longer necessary argument calls for a documented
 allocation revision, not deletion to fit a generic limit. A total inside the range does not prove
 that every required unit is present. Report allocation completion and prose implementation
 separately. Record token estimates for actual loading costs separately from editorial length.
 
-The following formula is an **optional diagnostic estimate**, retained for comparison with
+The following topic-module formula is an **optional diagnostic estimate**, retained for comparison with
 historical runs. Its bounded input counts and single-corpus calibration cannot determine the
 final allocation. Neither its floor, saturation nor a `RECUT` flag establishes that evidence
 must be dropped or a module split; inspect the actual source and routing needs first.
@@ -292,14 +228,11 @@ Record the load scenario and counter in `transworld-identity/provenance.md`. Kee
 limits explicit and separate from editorial allocation; resolve an observed loading conflict by
 revisiting routing or structure while preserving source-supported reasoning.
 
-## The standing modules are computed too
+## Optional standing-file diagnostics
 
-Until 3.0 the two standing modules were the last place in the skill where a size was a guess: both
-`frameworks.md` and `voice.md` carried a soft ~4,000 band while the core and every cluster module
-were computed from what survived. The band was wrong in both directions at once — it under-served
-a person with a large apparatus and it invited padding in a person with a small one — and it was
-self-contradictory besides, since the skill's own argument against flat bands applies to these two
-files more strongly than to the clusters, whose sizes at least vary with their source.
+These historical formulas are comparison aids, not allocations or acceptance tests.
+Use the same source-based method for `frameworks.md` and `voice.md` as for the core. Their
+necessary distinctions and examples determine their lengths; the counters below do not.
 
 **`frameworks.md`.** The driver is populated layers and entries, not corpus mass:
 
@@ -313,7 +246,7 @@ supply_f = 700                                    # §0 operating note + section
          +  70 × min(n_personal,      6)         # §6
          +  25 × min(n_constructs,   40)         # §7 index row per named construct
 
-frameworks_budget = clamp(supply_f, floor = 2,000, ceiling = 7,000)
+frameworks_diagnostic = max(supply_f, 2,000)  # legacy field: standing_budgets.frameworks.budget
 ```
 
 **`voice.md`.** The driver is the number of register families, because a family is not a section —
@@ -331,35 +264,31 @@ supply_v = 600                                    # §0 frame + §11 measurement
          + 120 × min(n_pairs,         8)         # §10 anti-drift pairs
          +  60 × min(n_nopool_pairs,  6)         # §3
 
-voice_budget = clamp(supply_v, floor = 2,000, ceiling = 7,000)
+voice_diagnostic = max(supply_v, 2,000)  # legacy field: standing_budgets.voice.budget
 ```
 
-These separate, optional research formulas retain their existing range and saturate below it
-(5,000 and 5,190). They do not impose a ceiling on topic/source modules.
-
-A standing module below 2,000 gets written anyway — there is nowhere else for
-its material to go — but the shortfall is a finding: it means the corpus supports very little
-apparatus, or very little measurable expression, and that belongs in the coverage report and in the
-package's negative-space section rather than being padded out of sight.
+Neither diagnostic has an upper clamp. Their bounded counts and conventional floor are
+calibration choices, not constraints on supported prose. A value below the floor is a reason to
+inspect what the source supports, not to pad, omit a required file or infer insufficient coverage
+from length alone. Report the actual source limits and avoid formula-driven expansion of reading.
 
 ### Calibration status — read before trusting the constants
 
 The unit prices were fitted against **ten modules from a single corpus** (a 630k-word, ten-register
 literary package). On that data the formula lands within a mean 3.8% / max 6.0% of the hand-written
-lengths — inside the ±10% tolerance used for the core budget — and an ablation shows every term
+lengths in that historical calibration; an ablation found every term
 earning its place: dropping any one of `n_apparatus`, `n_fragments`, `n_applications`, or the mass
 term pushes max error to 9.7–16.2%, and a flat constant (which is what a band amounts to) reaches
 18.9%.
 
-That is a defensible set of magnitudes, not a universal constant. Ten points, one corpus, one
-language, one genre. Treat the *structure* as settled and the *coefficients* as provisional. If a
+That is a historical calibration, not a universal sizing rule: ten points, one corpus, one
+language, one genre. Both the structure and coefficients remain provisional. If a
 run lands consistently 20%+ off in one direction across all its modules, the fixed term (600) is
 the one to move first — it is the least corpus-invariant part of the formula.
 
 The standing-module and register coefficients above are weaker still: they were set by the same
 reasoning about what each structural element costs, and they have not been fitted against anything.
-They are stated as formulas rather than bands because a formula can be corrected by data and a band
-cannot.
+Their formulas remain optional diagnostics; they do not determine the source-based allocation.
 
 **Recording a run so the next calibration has something to work with.** Guessed coefficients only
 stop being guesses if runs are recorded, and a run is only comparable if the constants it used are

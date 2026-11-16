@@ -69,6 +69,20 @@ class TestGeneratedProjectLayout(unittest.TestCase):
         self.assertEqual(report['layout'], 'root')
         self.assertEqual(report['skill_root'], str(self.root))
 
+    def test_large_core_and_standing_files_have_no_length_rejection(self):
+        self.write_root_project()
+        # Each file exceeds the retired core/standing ceilings; structural gates remain.
+        for relative in ('SKILL.md', 'references/frameworks.md', 'references/voice.md'):
+            path = self.root / relative
+            path.write_text(path.read_text() + ('Supported reasoning and necessary conditions.\n' * 2500))
+        proc, report = self.run_validator('--layout', 'root', '--structure-revision', '2')
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertEqual(report['verdict'], 'PASS')
+        (self.root / 'references/voice.md').unlink()
+        proc, report = self.run_validator('--layout', 'root', '--structure-revision', '2')
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertTrue(any(c['check'] == 'S3' and not c['ok'] for c in report['checks']))
+
     def test_root_layout_still_checks_frontmatter(self):
         self.write_root_project()
         core = self.root / 'SKILL.md'

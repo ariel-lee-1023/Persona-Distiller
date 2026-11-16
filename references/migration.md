@@ -6,9 +6,10 @@ Preserve unrelated user edits. Classify claims as preserve, contextualize, corre
 or unresolved, with reasons and evidence links. Missing tests do not justify restarting
 production or discarding a useful persona.
 
-For requested topic/source resizing or new source material, replace a generic module ceiling
+For requested core, frameworks, voice or topic/source resizing, or new source material, replace
+a generic file ceiling
 with a [source-based allocation](scoring.md#source-based-module-allocation). Preserve historical
-measurements and their units; do not label an old module invalid solely for exceeding the former
+measurements and their units; do not label an old runtime file invalid solely for exceeding the former
 limit or claim the new allocation has already been implemented. A tool-rule change alone does
 not authorize rewriting existing personas.
 

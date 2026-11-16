@@ -89,10 +89,11 @@ report about the subject. Follow the [direct-statement reference contract](refer
 including its attribution and editorial-review requirements. This is distinct from
 the first-person core requirement below.
 
-Size topic/source modules from the independent arguments, necessary cases and conditions in
+Size the core `SKILL.md`, `frameworks.md`, `voice.md` and topic/source modules from the
+independent arguments, procedures, expressive distinctions, necessary cases and conditions in
 material actually read. Follow [source-based module allocation](references/scoring.md#source-based-module-allocation):
 record the counting unit, source-linked allocation and actual size separately. There is no
-universal numeric ceiling for these modules; optional formula estimates are diagnostics, not
+universal numeric ceiling for any of these runtime files; optional formula estimates are diagnostics, not
 acceptance limits. Preserve the declared reading boundary and distinguish allocation from
 completed prose revision.
 

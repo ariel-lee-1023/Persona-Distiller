@@ -39,6 +39,26 @@ class StandardSchemaTests(unittest.TestCase):
         self.validator('scores.schema.json').validate(result)
         self.assertEqual(result['retained'], [])
 
+    def test_runtime_diagnostics_need_no_ceiling_and_accept_larger_values(self):
+        result = score_elements({'elements': [procedure('a')]})
+        result['input_hash'] = 'sha256:' + '0' * 64
+        result['core_budget'] = {
+            'supply': 12000, 'budget': 12000,
+            'counts': {'cost_refusal': 2, 'projectible': 4, 'interactional': 3, 'variation': 1},
+        }
+        result['standing_budgets'] = {
+            'frameworks': {'supply': 14000, 'budget': 14000, 'realised': 15500},
+            'voice': {'supply': 11000, 'budget': 11000, 'realised': 12500},
+        }
+        validator = self.validator('scores.schema.json')
+        validator.validate(result)
+        historical = copy.deepcopy(result)
+        historical['core_budget'].update(ceiling=7500, ceiling_rule='historical',
+                                         over_ceiling=True, over_ceiling_resolution='Retained original decision')
+        validator.validate(historical)
+        result['standing_budgets']['voice']['budget'] = -1
+        with self.assertRaises(ValidationError): validator.validate(result)
+
     def test_completion_artifact_validates(self):
         fixture = test_recognition.RunnerTests('test_full_first_adoption_eight_calls_blinding_caps_and_resume')
         fixture.setUp(); self.addCleanup(fixture.doCleanups)

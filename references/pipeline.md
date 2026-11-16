@@ -178,7 +178,7 @@ a cluster that mixes two registers, and every per-cluster metric then averages a
 indexes captured as the subject's own words — quietly inflates the firsthand ratio the whole run is
 scored against. Use `--dry-run` to check the boundaries land where you think before writing
 anything; it reports each cluster's line span and word count, flags any cluster too small to
-corroborate, and computes the firsthand ratio that will set the core-budget ceiling.
+corroborate, and computes the firsthand ratio to describe source attribution and coverage.
 
 ## Coverage map
 
@@ -207,9 +207,10 @@ Use it to:
   coverage report handed to the user (never in the persona).
 - **Bound scope** — if `total_tokens` is very low or `domains` is one narrow slice, plan for a
   reduced-scope core up front.
-- **Set the core's ceiling** — `total_tokens`, `n_clusters`, `firsthand_ratio`, and the number of
-  periods in `temporal_spread` pick the ceiling row in the Stage 3 core-budget computation
-  (`scoring.md`). Get these right here; Stage 3 does not recompute them.
+- **Inform scope and allocation** — `total_tokens`, `n_clusters`, `firsthand_ratio` and periods in
+  `temporal_spread` describe the evidence base. They do not assign numeric ceilings. Size the core,
+  frameworks, voice and topic modules from the content actually read, using
+  [source-based allocation](scoring.md#source-based-module-allocation).
 - **Inform optional module diagnostics** — `n_registers` enters the historical Stage 4 estimate;
   it is written by Pass A0, not guessed here. The estimate does not cap prose. Determine actual
   topic-module length through [source-based allocation](scoring.md#source-based-module-allocation).

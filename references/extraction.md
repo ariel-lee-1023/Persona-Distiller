@@ -112,7 +112,7 @@ sentence rhythm, not the subject's, and averaging the two produces a voice belon
 > generic they are. Keep the *distinctive mix* and the *modulation*; discard the rest.
 
 What survives this pass has two destinations, and the split happens in Stage 3: the few most
-identifying features go to the core's "How I sound" (capped at ~20% of it), and everything else
+identifying features form a concise core "How I sound" orientation, and detailed expression
 that survived the deletion rule goes to **`references/voice.md`** — the standing expressive-system
 module. So extract the full picture here rather than pre-trimming to what a core could hold; in
 particular, the **conspicuously absent** words and the per-register numbers have a home now, and

@@ -165,10 +165,11 @@ def main():
     print(f"\n{len(manifest)} cluster(s), {total:,} words.")
     if fh_words is not None and total:
         print(f"firsthand_ratio ≈ {fh_words / total:.2f}  "
-              f"(< 0.50 caps the core budget at 4,000 — see scoring.md)")
+              "(source-attribution context, not a core length limit)")
     if len(manifest) < 4:
-        print("Fewer than 4 clusters: the corpus ceiling drops to 4,000 tokens, and cross-cluster "
-              "corroboration gets thin. Consider splitting by chapter, session, or period.")
+        print("Fewer than 4 clusters: review the scope of independent corroboration. "
+              "Allocate runtime file lengths from the source-supported content; "
+              "cluster count does not set a length limit.")
 
     if problems:
         print("\nProblems:")

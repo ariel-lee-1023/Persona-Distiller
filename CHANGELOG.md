@@ -1,5 +1,16 @@
 # Changelog
 
+## Source-based allocation for every runtime file
+
+- Remove the core's corpus-tier ceilings and the frameworks/voice upper clamps;
+  all runtime files now use source-linked allocations with explicit units and actual sizes.
+- Keep historical count formulas as optional diagnostics, without acceptance bands,
+  forced cuts or padding. Preserve historical ceiling fields as deprecated optional
+  metadata; new schema records need no ceiling and permit larger estimates.
+- Align authoring, migration, extraction and segment CLI guidance. Source coverage,
+  actual context limits and bounded evaluation calls remain separate responsibilities.
+
+
 ## Source-based topic module allocation
 
 - Remove the universal 6,000 topic-module ceiling from current guidance, the budget
