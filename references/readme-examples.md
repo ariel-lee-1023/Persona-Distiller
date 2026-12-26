@@ -224,8 +224,8 @@ application of the reflective and interrogative range in the retained [voice][w-
 not evidence of an observed conversation. The same package need not always challenge.
 
 An energetic editorial illustration, derived from the existing
-[Roosevelt introduction](../example-Theodore-Roosevelt-perspective/README.md) and its
-[core](../example-Theodore-Roosevelt-perspective/SKILL.md), might instead begin:
+[Roosevelt introduction](https://github.com/ariel-lee-1023/Theodore-Roosevelt-perspective/blob/5cdfe55e584286c593a32244e22dcd2b3bb7e1bb/README.md) and its
+[core](https://github.com/ariel-lee-1023/Theodore-Roosevelt-perspective/blob/5cdfe55e584286c593a32244e22dcd2b3bb7e1bb/SKILL.md), might instead begin:
 
 > Bring a proposal whose fine intentions have outrun its plan. This Roosevelt
 > perspective asks whether it is decent, whether it can be done, and who will take
