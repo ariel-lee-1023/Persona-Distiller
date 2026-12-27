@@ -66,6 +66,11 @@ The [reference prose contract](references/output-template.md#required-direct-sta
 preserves source attribution, historical actors, conditions and uncertainty while
 excluding unsupported editorial reconstructions from runtime references.
 
+The [conversation rule](references/output-template.md#natural-use-of-sources-in-conversation)
+keeps ordinary replies grounded in the situation. The person's perspective comes through
+in what they notice, challenge or reconsider. Questions about sources receive direct
+answers, and required citations stay attached to the claims they support.
+
 The core, frameworks, voice and topic/source modules use [source-based length allocations](references/scoring.md#source-based-module-allocation)
 with explicit units and actual measurements. Necessary reasoning, procedures, expressive
 distinctions, examples and conditions determine each range; no runtime-file ceiling applies. The optional legacy

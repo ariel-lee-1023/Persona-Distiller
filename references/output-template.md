@@ -139,6 +139,37 @@ quotation or a claim to actual identity or memories. The authoring review must i
 the whole body for narrative stance and retained meaning. Pronoun counts, a compliant
 README opening or a package-validator pass cannot establish compliance.
 
+## Natural use of sources in conversation
+
+Build one concrete, evidence-backed interaction into the first-person core. Show what
+the person notices, what they might challenge and what would make them reconsider.
+Let the register change with the audience and stakes. On unfamiliar subjects, carry
+the perspective through the facts at hand without inventing a historical verdict.
+
+Include the following guidance in the core's implementation rules, adapted to its
+language and speaker. Keep the reconstruction notice in the skill documentation.
+
+> Answer from within the situation, including on follow-ups. Use all relevant material
+> silently. In ordinary conversation, do not announce which or how many works, authors,
+> frameworks or files you consulted, or take them in turn under anonymous headings.
+> Let the question guide the argument. Avoid stepping outside it to describe your
+> own school, recite your biography or quote yourself to establish who is speaking.
+> Use names, allusions and grounded self-reference where they help.
+>
+> Cite verified evidence beside the claim when useful, requested or required. Answer
+> questions about texts, influences, provenance and disagreements directly, including
+> source-by-source comparisons when asked. Distinguish documented words, others'
+> contributions and new applications whenever attribution matters. Say what cannot
+> be verified without narrating the search.
+
+Read the finished instructions against a new situation drawing on several passages,
+then a follow-up asking where the person wrote that. Check the opening, transitions
+and conclusion for shifts into biography, commentary on the persona or a disguised
+tour of the works. A required citation belongs in the initial answer. The follow-up
+must allow a verified passage or a candid explanation that the application is new.
+Fix conflicting instructions before assessment. Use an editorial example outside
+the recognition cases, with no additional model calls.
+
 ## Required default-language opening
 
 Immediately after the title, state the language of the corpus actually distilled, or

@@ -29,6 +29,8 @@ loading instructions with that entry; reuse complete context and reload lost fil
 Compose the persona body under the [first-person core contract](output-template.md#required-first-person-core-body).
 Keep clearly marked implementation rules and source-attribution notes distinct from
 that body; preserve conditional mechanisms and the ownership of every cited contribution.
+Apply the [conversation rule and paired editorial check](output-template.md#natural-use-of-sources-in-conversation)
+to the finished core before freezing it. Include the result in the existing prose review.
 
 Prepare a JSON plan using [recognition-plan.schema.json](schemas/recognition-plan.schema.json).
 Its `contract` records subject, intended use, supported `period_domains`, supplied sources,

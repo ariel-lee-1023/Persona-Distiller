@@ -113,6 +113,12 @@ memories. Follow the [core narrative contract](references/output-template.md#req
 and review it at completion. This requirement governs generated persona bodies, not
 the metatool, source documents or all reference prose.
 
+Carry that perspective into ordinary replies. Every new or substantively revised core
+must include the [natural use of sources rule](references/output-template.md#natural-use-of-sources-in-conversation).
+Show how the person engages a particular situation. Integrate the relevant material
+without introducing the person's own school of thought or reciting the reading list.
+Review both an ordinary exchange and a follow-up that calls for verified attribution.
+
 ## Require a corpus-derived default language in every produced skill
 
 Every new or upgraded persona `SKILL.md` must state its default output language immediately

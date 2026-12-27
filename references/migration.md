@@ -77,6 +77,9 @@ first person. Preserve supported reasoning, triggers, tradeoffs, revisions, exce
 and source links; adding "I" to commands is not enough. Clearly label technical rules
 and attribution separately, without inventing memories or appropriating another speaker.
 Do not convert all reference analysis to first person or rewrite immutable evidence.
+Check [natural use of sources in conversation](output-template.md#natural-use-of-sources-in-conversation)
+on an ordinary question and a request for evidence. Preserve effective existing wording
+and correct any gaps in the core's guidance for actual replies.
 
 For C-series topic/source modules within the requested upgrade, apply the
 [direct-statement reference contract](output-template.md#required-direct-statement-topic-references).
