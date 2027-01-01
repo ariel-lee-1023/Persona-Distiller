@@ -1,189 +1,163 @@
-# Persona Distiller
+# Persona-Distiller
 
-[Persona Distiller](SKILL.md) builds or incrementally upgrades a reusable perspective
-skill from one person's supplied public record. It preserves characteristic reasoning,
-conditional judgments, costly commitments, interaction and expressive range, with
-source locators and a compact operational core.
+[Build a perspective skill](SKILL.md) from one person’s public record. Follow how that person makes a judgment, responds to an objection and decides what to say next.
 
-Ordinary distillation ends with the reading and the writing. Follow a real change
-of mind far enough to see what the person notices, gives up, keeps and says next.
-Record how that changes with role, period or audience. This gives the perspective
-room to handle an unfamiliar situation without inventing the person's past.
+| Choose | When you have | What you get | Source records |
+| --- | --- | --- | --- |
+| [Books-to-Skill-Refs](https://github.com/ariel-lee-1023/Books-to-Skill-Refs) | Books and documents about a practice | A domain expert who can weigh competing approaches | `fidelity-ledger/` |
+| [Persona-Distiller](https://github.com/ariel-lee-1023/Persona-Distiller) | One person’s documented public record | A perspective grounded in that person’s judgments and voice | `transworld-identity/` |
 
-No generated test answers, judges, style scoring or comparison runs are needed.
-The offline completion command checks package integrity and records the editor's
-account of current source support. It makes no empirical claim about likeness.
+Both tools produce an agent skill with a core, two standing indexes and optional depth. Ordinary builds include source review and offline checks. Research requires a separate request.
 
-## What is delivered
+[Quick start](#quick-start) · [Output](#output) · [Updates](#updating-an-existing-skill) · [Verification](#verification) · [Maintenance](#maintenance)
 
-```text
-persona-repository/
-  SKILL.md
-  AGENTS.md                       # where the host requires it
-  README.md
-  LICENSE
-  references/
-    framework/
-      index.md
-      lenses.md
-      inquiry.md
-      mechanisms.md
-      decisions.md
-    voice/
-      index.md
-      stance.md
-      architecture.md
-      texture.md
-  transworld-identity/
-    scope.md
-    provenance.md
-    question-map.json
-    validation.json
-  .agents/skills/<persona-slug> -> ../..
+## What it does
+
+A critic challenges a claim of priority by finding an earlier example. At the end of the essay, the critic turns the claimant’s own phrase back on them. Remove the earlier example and the objection loses its force. Remove the final turn and a reader misses how this critic treats an opponent.
+
+Read the episode through to its ending. What does the person notice, concede, refuse or risk? What changes in a private letter, a public dispute or a later revision? Preserve the reasoning and the way it develops in the exchange, including costly commitments and documented mistakes. The perspective can then address unfamiliar cases while keeping the person’s actual history intact.
+
+## Quick start
+
+### Requirements
+
+Use a host that supports `SKILL.md` and Python 3.9 or later. Ordinary builds use the standard library. Prepare the public materials you are authorized to use and identify the person, period, intended use and any gaps in the record.
+
+### Installation
+
+For a host that discovers skills under `~/.agents/skills/`, clone the complete repository into an unused directory. Substitute your host’s skill directory if needed.
+
+```sh
+mkdir -p ~/.agents/skills
+git clone https://github.com/ariel-lee-1023/Persona-Distiller.git ~/.agents/skills/persona-distiller
+cd ~/.agents/skills/persona-distiller
+python3 scripts/completion_report.py --help
 ```
 
-Read each work separately. Keep [one record per work](references/question-map.md)
-and [one home per contribution](references/fixed-labels.md). Each index is a short
-standing synthesis. Only the seven depth filenames shown above are available. Omit
-unsupported ones. A new book or a new question can add a section without adding a file.
-The ten content descriptors and 24 expression facets guide reading across subjects.
+Keep `references/` and `scripts/` alongside [SKILL.md](SKILL.md). The last command shows the options for finishing an edition. No evaluation service is required.
 
-For example, a critic can test a claim of priority with an earlier instance and
-close the essay by turning its subject's term back on the speaker. Keep the test
-and its evidential limits in `framework/inquiry.md` and the full sequence in
-`voice/architecture.md`. Cite the same passage for both, record distinct summaries
-and count the underlying evidence once. A later parallel alone cannot defeat priority.
+### Usage
 
-Ordinary additions preserve existing layouts. Explicit migration adopts the fixed paths. Runtime references contain useful
-attribution and context but never load hidden assessment rubrics or answers. Raw books,
-recovered full text and scratch stay outside the published repository.
-Reconstruction coverage and evidence limits live in `transworld-identity/scope.md`.
-Every produced skill states its default output language immediately after its title:
-the language of the material actually distilled, or its principal language for a
-multilingual corpus, unless the user explicitly chooses another. Translated editions
-use the translation's language. A message in another language does not itself change
-the default; an explicit output-language request does, for its stated scope or duration.
-The activation entry follows that rule. Read the full core, `references/framework/index.md`
-and `references/voice/index.md` before a substantive answer. Reuse complete context,
-reload lost files and follow concrete cues to a passage when wording, speaker
-or a disputed premise matters. The standing prose should already carry what this
-person singles out, how far they press it and where they stop. Existing layouts
-retain their own activation paths.
+Give one of these requests to your agent. Replace the example paths and subject with your own. You can supply local files or authorized remote sources.
 
-The substantive persona body of every generated or revised core must use the subject's
-first person, not an external operator's directions for portraying them. Technical
-language/loading rules and evidence-attribution notes are clearly marked separately.
-The [core narrative contract](references/output-template.md#required-first-person-core-body)
-requires a review of the whole body: a first-person greeting or mechanically adding
-"I" is insufficient. Conditional judgments and others' authorship remain intact;
-framework/voice explanations, source notes and maintainer records need not become
-autobiography. Depth references must directly state supported views
-and reasoning rather than narrate what the subject "believes" or "points out".
-The [reference prose contract](references/output-template.md#required-direct-statement-topic-references)
-preserves source attribution, historical actors, conditions and uncertainty while
-excluding unsupported editorial reconstructions from runtime references.
-
-When the author writes about someone else's life, [reading biographies](references/biographical-arguments.md)
-shows how to retain arguments about civilizations and institutions, the comparisons
-that reveal them and the judgments specific to that person. The wider argument
-should be findable even when a reader never names the protagonist.
-
-The [conversation rule](references/output-template.md#natural-use-of-sources-in-conversation)
-keeps ordinary replies grounded in the situation. The person's perspective comes through
-in what they dwell on, concede, refuse or leave alone. Questions about sources receive direct
-answers, and required citations stay attached to the claims they support.
-
-The core, both indexes and depth files use [source-based length allocations](references/scoring.md#source-based-module-allocation)
-with explicit units and actual measurements. Necessary reasoning, procedures, expressive
-distinctions, examples and conditions determine each range; no runtime-file ceiling applies. The optional legacy
-formula remains a diagnostic estimate, separate from editorial allocation and runtime token cost.
-Trace each argument to its main passage. Allow for what later cases add and
-account for the cost of loading actual files.
-
-Each persona's README opens directly below its title with a fully visible first-person
-self-introduction in the subject's supported voice: what catches this person's attention,
-how they approach a concrete question and what an exchange with them could be like.
-The first self-identification includes the name and a parenthesized birth date at the
-precision supported by the record, without a death date or lifespan range. The later
-**Scope and current status** section identifies the introduction as a newly written
-persona reconstruction and groups its editorial-basis and birth-date source links
-with that notice, keeping the introduction and the transition to navigation uninterrupted.
-The README uses the Skill's declared default language unless explicitly requested otherwise;
-the supporting sections retain ordinary documentation prose.
-The [README experience contract](references/readme-experience.md#default-content-order)
-extends that encounter through concise navigation, distinct concrete uses, an actionable
-start, repository/loading relationships, sources organized by contribution, and visible
-scope and status. It selects tables and diagrams by purpose and excludes conversation
-excerpts and sample persona responses. Upgrades preserve effective openings and useful
-situations, with consequential limitations beside their promises.
-See the [structural example and historical editorial reviews](references/readme-examples.md).
-
-## What qualifies an edition for delivery
-
-The [ordinary record](references/output-template.md#maintainer-records) holds
-scope, provenance, a work map and one current report. The last contains the
-editor's brief finding and the applicable file hashes. Use the actual observed
-edition and period. A new judgment based on changed facts remains an application.
-
-| Status | Meaning in an ordinary report |
+| Task | Example request |
 | --- | --- |
-| Standard accepted | The package is intact and the editor has recorded source support for this edition. |
-| Candidate | A real packaging, attribution, coverage or source-support gap remains. Identify it. |
+| Build a perspective | Use `persona-distiller` on the critic’s published essays in `~/sources/essays/`. Build `the-critic` for discussing disputes over priority. Keep changes of mind tied to their dates. |
+| Add a work | Update `the-critic` from `~/sources/reply.md`. Check what the reply concedes and what remains disputed. Preserve the existing layout. |
+| Migrate explicitly | Migrate `the-critic` to the current framework and voice files. Preserve locators, earlier judgments and historical records. Identify anything that cannot be placed securely. |
 
-The report identifies `delivery_basis: source_grounded`. Recognition is `not_run`.
-Only a [separately commissioned study](references/research-mode.md) uses a research
-protocol. Its result cannot substitute for missing source support. Old reports
-remain historical under their original definitions. On upgrades [clear obsolete
-files](references/migration.md#clear-superseded-material) and reconcile a legacy
-`fidelity-ledger/` without losing unique evidence or leaving a second active copy.
+The [ordinary workflow](references/standard-workflow.md) starts from the reading already done. Set a finite reading and OCR boundary. Resume at a real locator and distinguish a newly discovered passage from a change in the author’s view.
 
-## Use and installation
+## Output
 
-Make this repository's `SKILL.md` available to your agent host as the `persona-distiller`
-skill, then provide a public source corpus and the desired perspective/use. The skill
-works from local files or authorized remote inputs and adapts paths to the host.
-Ordinary tools use Python 3.9+ and the standard library. Follow the
-[ordinary workflow](references/standard-workflow.md#finish-offline) for the single
-offline command and the [artifact template](references/output-template.md) for
-the files. An ordinary build needs no evaluation endpoint or installation of
-research dependencies.
+### Generated persona
 
-For existing personas use the [migration guide](references/migration.md). The migration
-tool moves `fidelity-ledger/` to `transworld-identity/` without rewriting historical
-records, preflights conflicts, supports read-only import and produces a relocation map.
-Rename-only work makes zero new model calls. Partial progress and applicable outputs
-survive restarts; changed dependencies invalidate only affected artifacts.
+A new version 2 repository keeps one canonical skill at its root. The tree shows all seven possible depth files. Omit those the record cannot support.
 
-## Maintaining this tool
+```text
+<persona-slug>/
+├── SKILL.md
+├── AGENTS.md                        # where required by the host
+├── README.md
+├── LICENSE
+├── references/
+│   ├── framework/
+│   │   ├── index.md
+│   │   ├── lenses.md
+│   │   ├── inquiry.md
+│   │   ├── mechanisms.md
+│   │   └── decisions.md
+│   └── voice/
+│       ├── index.md
+│       ├── stance.md
+│       ├── architecture.md
+│       └── texture.md
+├── transworld-identity/
+│   ├── scope.md
+│   ├── provenance.md
+│   ├── question-map.json
+│   └── validation.json
+└── .agents/skills/<persona-slug> -> ../..
+```
 
-The [developer dependencies](requirements-release.txt) and software regression
-suite are for changing this tool. Never run them as a step in distilling a person.
-Fixtures exercise file formats, status handling, history preservation and optional
-research code without measuring any person's behavior.
+Keep [one record per work](references/question-map.md) and [one home per contribution](references/fixed-labels.md). The discovery link matches the generated skill name. Keep raw books, extracted text and scratch files outside the project. Maintainer records stay outside the conversational reading path.
 
-For structure alone use `python3 scripts/validate_package.py PROJECT --require-fixed-labels`.
-Ordinary v1 additions retain `--require-question-map`. Omit both flags for
-unmapped legacy updates. The [size notices](references/scoring.md#review-points-for-rendered-files)
-are advisory even under `--strict`. The structural checker cannot establish
-attribution or the quality of a judgment.
+### How the person speaks
 
-For an existing installation that intentionally keeps only the canonical root
-`SKILL.md` and `references/`, use `validate_package.py /path/to/persona --layout root`.
-This explicit mode does not require a host discovery alias; an alias, if present,
-must still point to that root and match the declared name. The default discovery
-check and the packaging requirements for new deliverables remain unchanged.
-Cluster citation checks inspect the core and runtime references, not retired
-identifiers preserved in historical ledgers.
+Write the [substantive core](references/output-template.md#required-first-person-core-body) in the person’s first person throughout. Mark loading rules and attribution notes separately. [Depth references](references/output-template.md#required-direct-statement-topic-references) state the reasoning directly and preserve other speakers, conditions and uncertainty. In [conversation](references/output-template.md#natural-use-of-sources-in-conversation), let the person’s choices guide what to pursue and where to stop. Answer questions about sources directly.
 
-The strict `validate_package.py --release --fidelity ...` command remains a research evidence check.
+State the [default language](references/output-template.md#required-default-language-opening) immediately below the generated skill’s title. Follow the principal language of the material distilled, including the language of a translated edition. Keep that default in the activation entry and replies unless the user explicitly requests a change for a particular scope or duration.
 
-## Scope and contribution
+The generated persona’s README opens beneath its title with a fully visible first-person introduction. Include the name and parenthesized birth date at the precision supported by the record. Omit the death date and lifespan. Identify the introduction as a new reconstruction in **Scope and current status** and link its editorial basis and birth-date evidence there. Keep the remaining documentation in ordinary prose. Follow the [README guide](references/readme-experience.md#default-content-order) and [examples](references/readme-examples.md) for concrete uses, diagrams and source responsibilities. Leave out simulated exchanges.
 
-Use public material the user has the right to use for analysis, study and ideation.
-The output is perspective work, not forged attribution or deceptive impersonation.
-Keep specification examples fictional or schematic; a real subject's example must
-not silently become a universal rule. Preserve supported nuance and record limits.
+## Optional depth
 
-See [MIGRATION.md](MIGRATION.md) for upgrade compatibility, [CHANGELOG.md](CHANGELOG.md)
-for changes, and [LICENSE](LICENSE) for the MIT license. The license covers this tool's
-original text, not the underlying source books.
+Before the first substantive answer, read the full core and **both** `index.md` files. Reload lost context and follow the [activation entry](references/output-template.md#required-activation-entry) into a particular passage when the case, audience or wording matters. The ten content descriptors and 24 expression facets guide reading. A new question can become a heading in an existing file.
+
+| Family | Standing question | Example from the critic’s essay |
+| --- | --- | --- |
+| `framework/` | What does this person count as evidence? | Keep the earlier example and the limits of the priority test in `inquiry.md`. A later parallel alone cannot defeat priority. |
+| `voice/` | How does this person address a particular opponent? | Follow the argument through the final reversal in `architecture.md`. |
+
+Give both contributions the same locator, summarize them separately and count the underlying evidence once. In [biographies](references/biographical-arguments.md), make the larger argument about institutions or civilizations findable even when a reader never names the protagonist.
+
+## Updating an existing skill
+
+Follow the [migration guide](references/migration.md). Ordinary additions retain the existing layout and activation paths. Adopt the fixed paths only on explicit migration. If a passage needs correction, follow its claim through the source records, core, indexes and relevant depth files. Preserve distinct variants, useful introductions and earlier evidence.
+
+[Retire superseded files](references/migration.md#clear-superseded-material) and reconcile a legacy `fidelity-ledger/` with `transworld-identity/`. The [relocation procedure](references/migration.md#relocate-evidence-without-rewriting-history) checks conflicts, supports read-only import and produces a map. Rename-only work needs no model calls. Keep a single active record and retain historical results with the editions they describe.
+
+## Verification
+
+### Source review
+
+Trace the judgment to its strongest passage and check what the speaker said next. A later application to changed facts belongs to the new edition. Never invent a past statement, memory or motive. The [ordinary record](references/output-template.md#maintainer-records) identifies scope, provenance, contributions, hashes and the editor’s finding.
+
+### Structural checks
+
+Run this [single completion command](references/standard-workflow.md#finish-offline) from the tool directory for a new version 2 edition. Replace the example path and note with a finding from the actual sources. This command includes package validation.
+
+```sh
+PROJECT=/path/to/the-critic
+python3 scripts/completion_report.py "$PROJECT" --require-fixed-labels \
+  --source-note "The essay documents the earlier example. The minutes leave the critic’s exact reply uncertain." \
+  --out "$PROJECT/transworld-identity/validation.json"
+```
+
+To reuse applicable work, replace the note with `--review "$PROJECT/transworld-identity/validation.json"`. Omit `--out` for a read-only report. If support is unresolved, omit the note and identify the gap.
+
+| Report status | What it means |
+| --- | --- |
+| `standard_accepted` | The package is intact and the editor recorded source support for this edition. |
+| `candidate` | A packaging, attribution, coverage or source-support gap remains. Identify the affected claim or file. |
+
+Ordinary reports record `delivery_basis: source_grounded` and `machine_recognition: not_run`. These checks establish which files the finding covers. The editor remains responsible for the finding itself.
+
+### Research
+
+Ordinary work ends after the reading, writing and offline report. Skip generated answers, judges, recognition tests, style scoring and rehearsals. A [separately commissioned study](references/research-mode.md) needs its own budget. The [research evidence check](references/release-evidence.md) uses `validate_package.py --release --fidelity` only for that purpose.
+
+## Maintenance
+
+For a structural inspection alone, run `python3 scripts/validate_package.py "$PROJECT" --require-fixed-labels`. Use `--require-question-map` for mapped version 1 additions or omit both version flags for unmapped legacy updates. An existing root-only installation can use `--layout root` to omit the discovery link. Keep the required provenance. Any link present must still match the declared name and resolve to the canonical root.
+
+Use [source-based allocations](references/scoring.md#source-based-module-allocation) for the core, both indexes and each depth file. Record units, estimates and actual sizes. Count shared arguments once, then account for what later examples add. [Size notices](references/scoring.md#review-points-for-rendered-files) remain advisory even under `--strict`. Keep the legacy diagnostic separate from actual loading cost.
+
+## Scope and limitations
+
+Use the perspective for study, analysis and ideation. Distinguish reconstructed language from quotations and identify the periods and domains the sources support. A sound package alone cannot establish empirical likeness. Keep hidden assessment material outside runtime references.
+
+## Contributing
+
+Use fictional or schematic examples to illustrate rules. Keep person-specific evidence tied to that person. Consult [migration notes](MIGRATION.md) and the [changelog](CHANGELOG.md) before changing compatibility. Run the software tests from the tool directory in a development environment.
+
+```sh
+python3 -m pip install -r requirements-release.txt
+python3 -m unittest discover -s tests -v
+```
+
+The [developer dependency](requirements-release.txt) supports research evidence validation. The software tests exercise fixtures, file formats and historical records. Keep them separate from building a persona.
+
+## License
+
+[MIT](LICENSE) © 2026 Ariel Lee. The license covers this tool’s original material. Source works retain their own rights. See the [notice](NOTICE.md).
