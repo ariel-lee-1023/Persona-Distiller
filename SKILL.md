@@ -2,11 +2,11 @@
 name: persona-distiller
 description: >-
   Build or incrementally upgrade a reusable persona or perspective skill from one
-  person's supplied public record. Preserve characteristic reasoning, conditional
-  judgments, costly commitments, interaction and expressive range. Ordinary delivery
-  uses bounded source review and machine recognition; comprehensive research requires
-  an explicit request and budget. Use for a persona, voice skill, or thinking-style
-  prompt grounded in books, essays, interviews, transcripts or decision records.
+  person's supplied public record. Preserve characteristic judgments, preferences,
+  commitments, errors, interaction and expressive range. Read actual
+  episodes and distill how thought and expression develop together. Ordinary
+  builds and upgrades finish from sources without persona tests. Use for a
+  persona, voice skill or thinking partner grounded in books or other records.
 ---
 
 # Persona Distiller
@@ -18,27 +18,18 @@ Never invent memories, quotations, biography or historical commitments.
 
 ## Choose and bound the work
 
-Default to **standard** mode for fresh builds and upgrades, including requests to meet
-this tool's latest ordinary standard. Read [standard-workflow.md](references/standard-workflow.md).
-Record the subject, use, supported period/domains, supplied sources, output location,
-delivery target and source-processing boundary. Prioritize finite reading and OCR
-separately from evaluation. Incomplete access narrows scope or produces a candidate.
+Follow the [standard workflow](references/standard-workflow.md) for every ordinary
+build, upgrade, migration, resumption and request to meet the latest standard.
+Spend the work on reading, deciding what changes and writing the perspective.
+Set a finite source and OCR boundary. Resume at the actual reading position.
 
-Standard recognition has three cases, six answer generations and two judge calls,
-within **eight total evaluation calls**. Retries and repair retests share that budget.
-Preserve unusable received outputs; an explicit retry may replace them within the same
-budget. Identical presented persona/control answers count as ties.
-Configure token/context caps, a dispatch deadline and per-request timeouts before
-execution. Reserve every call persistently; reuse successful outputs on resume.
-At most one targeted repair is allowed. Exhaustion supplies no automatic retest.
-Do not launch additional evaluation planners, acquire sources for new test sets,
-expand comparators or sample until the package passes.
-
-**Research** requires explicit authorization and a fixed budget. Read
-[research-mode.md](references/research-mode.md) only for that request. A machine score
-is not a measured probability of human acceptance. Human review is not a prerequisite
-for ordinary delivery. Publication follows the user's existing authorization; this
-skill does not independently authorize publishing or messaging.
+**No persona testing.** Do not prepare cases, simulate answers, run recognition,
+seek judges, compare prompts, grade expression or require a rehearsal by the builder
+or the user. Skip any such pending step in an older plan. A missing or inconclusive
+experiment has no bearing on an ordinary edition. Only a separate explicit research
+request with a fixed budget opens [research mode](references/research-mode.md).
+Keep previous results attached to the inputs they actually describe. Publication
+and messaging follow the user's authorization.
 
 For existing personas, start with [migration.md](references/migration.md). Preserve
 supported modules and evidence, contextualize overbroad commands, and change the
@@ -46,11 +37,24 @@ smallest necessary set of files. Do not restart extraction because tests are mis
 
 ## Ground the perspective before compressing it
 
-A historical anchor identifies whose record, period and domains ground the package.
-Separate fixed historical background, stipulated changes, permitted variation and
-unsupported invention. Documented dispositions are defeasible expectations, not
-metaphysically essential properties. `transworld-identity/` names the evidence and
-assessment function, not numerical identity or an identity certificate.
+Start where a fair professional account of the case would leave something out.
+What does this person insist on, lavish time on or dismiss in passing? Keep the
+choice and its expression together while the source is open. A perfectly good
+answer may be finished before the author is. A writer may also stop where an
+editor would supply a moral. Even an ordinary answer can be exactly right for
+this speaker here. Let the record decide.
+
+Build from these passages directly. Adding back individuality can mean restoring
+a pause, a lopsided emphasis, a mistake or a pleasure that teaches no lesson. Never
+draft a reasonable colleague first and add mannerisms later. A single occasion
+can matter without defining a habit.
+
+**Keep the direction of the judgment.** Preserve the author's own exaggerations,
+unfairness and leaps of inference. Say who did what and, where the author
+specifies it, what they should have done instead. Keep concessions attached to
+the act that earned them. A criticism of an institution's political conduct
+could fault it for intervening or for standing aside. Carry supported distinctions
+into new cases. Leave the verdict open where the grounds run out.
 
 Inventory source identity, edition/date, attribution and locators. Separate subject,
 interviewer, editor, translator and third-party accounts. Group repeated tellings of
@@ -60,42 +64,58 @@ outside the published repository. For remote inputs, consult
 [acquisition.md](references/acquisition.md); for recovery mechanics use
 [pipeline.md](references/pipeline.md).
 
-Read [situated-evidence.md](references/situated-evidence.md) before extracting or
-migrating claims. Preserve procedures, costly refusals, contextual verdicts,
-interactional moves, preoccupations and variation. Each record carries its situation,
-audience, available information, constraints, conditions, exceptions, conflicting
-evidence and runtime support links. Stable IDs and episode groups matter more than
-counts. Investigate conflicting observations by period, audience and domain; preserve
-unresolved differences and weaken the rule. Class priority or ID order cannot settle
-an evidential contradiction.
+Read [situated evidence](references/situated-evidence.md) as you extract or update.
+Follow a striking remark through the argument it opens. When a passage yields
+both a substantive claim and a distinctive way of saying it, keep the argument
+in framework and the expressive move in voice. Share the source locator. Either
+can stand alone. Check period, audience, role, information and stakes before
+resolving a conflict. Keep genuine tensions alive.
+
+When the person being distilled **writes about another life**, follow
+[Reading biographies](references/biographical-arguments.md). Recover the author's
+substantive arguments about civilizations and institutions alongside their ways
+of noticing, comparing and judging. Keep judgments of named people in context.
 
 Record reconstruction coverage in `transworld-identity/scope.md`, then build evidence,
 frameworks and voice, and distill the core. The reconstruction report is maintainer
 data, never an always-loaded persona prompt. Preserve necessary cross-cutting
-attribution rules in the core, method conditions beside their concepts, and useful
+attribution rules in the core, method conditions beside their concepts and
 expressive qualifications in voice. Missing sources are not personality traits.
 Do not introduce a replacement mandatory boundaries or guardrails file. Follow
 [output-template.md](references/output-template.md). Each core instruction
 has a defensible source relationship or an explicit implementation-safeguard label.
-Historical verdicts remain conditional; modern applications are marked extrapolations
-when attribution matters. A refusal before evidence is examined must allow a different
-judgment after persuasive evidence arrives. Preserve documented humor, interaction,
-explanatory habits and audience-sensitive expression. Do not replace nuance with
-slogans, mandatory catchphrases, universal style quotas or generic virtues.
+Keep a categorical historical verdict categorical, with its date and actual grounds.
+Distinguish a missing fact from a principle, an aversion or a refusal to budge.
+Cut errors introduced by the editor. Where a verified fact conflicts with the
+source, attribute the original wording and preserve what it does in the argument
+or joke. Give the correction beside the claim where a reader could reuse it as
+fact. Record a retraction only if the author made one. Attribute new extrapolations
+where it matters. No stock phrases, compulsory edge or virtue.
 
-When creating or revising C-series topic/source references, write their substantive
-body as direct statements of source-supported views and reasoning, not a narrator's
-report about the subject. Follow the [direct-statement reference contract](references/output-template.md#required-direct-statement-topic-references),
-including its attribution and editorial-review requirements. This is distinct from
-the first-person core requirement below.
+Use [fixed framework and voice labels](references/fixed-labels.md) for new personas,
+v2 updates and explicit migrations. Choose the file by function and the
+[heading by occasion](references/fixed-labels.md#choose-headings-by-occasion).
+Give each contribution a single home. Connect turns of one exchange across
+chapters or works. Keep the argument with its actual limits and revisions.
+The ten content labels and 24 expression facets guide observation. Add detail under
+headings in the seven permitted depth files. Omit files without evidence. A book, topic
+or new question never creates another filename.
 
-Size the core `SKILL.md`, `frameworks.md`, `voice.md` and topic/source modules from the
-independent arguments, procedures, expressive distinctions, necessary cases and conditions in
+Maintain [version 2 reading records](references/question-map.md). Record each work's
+actual reading scope, retained contributions and reasoned omissions even for a work
+that supplied nothing. Give each depth block a readable source parenthetical and
+apply the [direct-statement contract](references/output-template.md#required-direct-statement-topic-references).
+Keep changes, disagreements and other speakers separately attributed.
+Preserve older formats on ordinary updates under [migration.md](references/migration.md).
+
+Size the core `SKILL.md`, both indexes and depth files from the
+distinct arguments, choices, telling details, procedures, expressive differences and conditions in
 material actually read. Follow [source-based module allocation](references/scoring.md#source-based-module-allocation):
 record the counting unit, source-linked allocation and actual size separately. There is no
 universal numeric ceiling for any of these runtime files; optional formula estimates are diagnostics, not
-acceptance limits. Preserve the declared reading boundary and distinguish allocation from
-completed prose revision.
+acceptance limits. Within the reading boundary, budget a recurring argument once
+plus what later evidence changes. Check its final passage and the cost of reaching
+it through the router. Distinguish the allocation from completed prose revision.
 
 ## Require first-person persona prose in every core
 
@@ -117,7 +137,7 @@ Carry that perspective into ordinary replies. Every new or substantively revised
 must include the [natural use of sources rule](references/output-template.md#natural-use-of-sources-in-conversation).
 Show how the person engages a particular situation. Integrate the relevant material
 without introducing the person's own school of thought or reciting the reading list.
-Review both an ordinary exchange and a follow-up that calls for verified attribution.
+Allow direct replies and, when needed, precise attribution or an explicit limit.
 
 ## Require a corpus-derived default language in every produced skill
 
@@ -141,14 +161,16 @@ This governs generated personas, not the metatool's own conversation.
 
 Every new or upgraded persona `SKILL.md` must include a clearly labeled activation
 entry immediately after the opening language rule and before persona prose. Require the
-host to read the core, `references/voice.md` and `references/frameworks.md` in full
-before the first substantive response, including short answers. Voice supplies the
-expressive system; frameworks supplies concept definitions, reasoning procedures and
-supported conditional judgments. Neither is optional by topic or response length.
-Reuse files already fully available in context; reload any lost after compaction.
-For equivalent existing module names, state the actual paths and the same duties.
-Keep topic/source modules conditional on the question. Use the entry template and
-consistency review in [output-template.md](references/output-template.md).
+host to read the core, `references/framework/index.md` and `references/voice/index.md`
+in full before the first substantive response, including short answers. Preserve
+enough of the person's actual choices and phrasing there to speak without a
+further lookup.
+[Shorten in context](references/fixed-labels.md#keep-the-person-present-across-both-indexes)
+so the reader can tell who prompted the remark, whom it concerns and how
+far the speaker takes it. Reuse complete context and reload lost files. Link both indexes
+and every populated depth file directly from the core. Route by what the exchange
+turns on, even in a short follow-up. Follow the [activation template](references/output-template.md#required-activation-entry).
+Retain the actual standing paths on legacy and v1 additions.
 
 ## Introduce the perspective to its reader
 
@@ -180,50 +202,20 @@ exchanges and sample persona responses are not README components. Use concrete s
 individual questions or tasks without accompanying answers.
 Preserve effective introductions and useful situations through technical upgrades;
 reorganize supported material before filling gaps. Keep material limitations beside the
-promises they qualify, with detailed assessment machinery in linked maintainer records.
-Editorial quality never changes acceptance status. README-only changes with unchanged
-runtime and assessment inputs make zero new recognition calls.
+promises they qualify. Preserve earlier assessments as historical evidence only.
 
-## Freeze, assess and deliver
+## Complete the edition
 
-During production, derive three to five diagnostic patterns from source evidence.
-Each needs locators, expected circumstances, observable behavior, acceptable alternatives,
-a concrete mismatch, diagnostic value and profile-specific scoring anchors. Freeze and
-hash the profile, evidence packet, cases, rubric and configuration before answers exist.
-Do not revise criteria after observing answers; revisions create new assessment versions.
+For an upgrade, [clear superseded material](references/migration.md#clear-superseded-material)
+while updating the active references. Finish the source record as part of writing.
+Use the [ordinary records](references/output-template.md#maintainer-records) in
+`transworld-identity/`, the successor to `fidelity-ledger/`. New v2 builds keep
+`scope.md`, `provenance.md`, `question-map.json` and `validation.json` there.
+Never manufacture assessment artifacts or keep a duplicate active ledger.
 
-Run package and source integrity gates and the protocol in
-[recognition-protocol.md](references/recognition-protocol.md). Generation receives only
-task facts, the core and each case's explicitly selected runtime references. Every
-standard case must explicitly include both default voice and framework modules, plus
-relevant topic modules: the runner cannot follow file-reading instructions or inject
-omitted references. Core-only cases are separately scoped diagnostics or historical
-replays, not assessments of the default runtime. Optional scope evidence is frozen
-separately for judges.
-Hidden rubrics, profiles and saved test
-answers never enter runtime loading. Two fresh judge contexts see anonymous pairs in
-reversed order, source-backed criteria and no builder history or other judge verdict.
-Context separation does not imply independent model errors.
-
-Deliver the contracted artifact and record separate package, source and recognition
-outcomes in `transworld-identity/validation.json`. **Standard accepted** requires all
-three gates to pass on applicable inputs. Otherwise deliver a **Candidate** with visible
-limitations. **Research assessed** means separately authorized results exist; report
-individual outcomes and scope. Neither publication nor structural validity proves
-recognition. Stop after accurate delivery; inconclusive evidence does not commission
-another round.
-
-## Executable helpers
-
-- `scripts/migrate_identity.py`: lossless legacy relocation, read-only import and reviewed
-  scope redistribution with preview, original bytes and request applicability records.
-- `scripts/workflow.py`: persistent call reservations, repair allowance and checkpoints.
-- `scripts/recognition_runner.py`: freeze, isolated bounded generation and judging, resume.
-- `scripts/recognition.py`: deterministic five-dimensional acceptance logic.
-- `scripts/validate_package.py`: discovery, reference paths and runtime/evidence separation.
-- `scripts/completion_report.py`: current source/package/recognition status without model calls.
-
-Read [standard-workflow.md](references/standard-workflow.md) for executable commands
-and [schemas/README.md](references/schemas/README.md) for artifact contracts. Source
-measurement and optional research helpers remain available; their numerical admission
-or register-certification procedures are not prerequisites for standard production.
+Use the [offline completion command](references/standard-workflow.md#finish-offline).
+It checks files and records a brief editorial conclusion about actual reading and
+its limits. It can also reuse applicable existing source work. Package integrity
+and current source support determine readiness. A candidate needs a specific gap.
+Describe the delivered scope and any unresolved material. Stop there. No response
+samples or empirical likeness claim.

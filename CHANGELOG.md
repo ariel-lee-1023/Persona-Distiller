@@ -1,5 +1,64 @@
 # Changelog
 
+## Preserving judgment in short passages and updates
+
+- Keep the target, act and direction of each judgment, including conflicting
+  assessments of the same group and shifts between doubt and conviction.
+- Check conclusions added by the editor when connecting passages. Preserve
+  the author's own generalizations and distinguish verified corrections.
+- Resume from the cited passage and trace corrections through active accounts
+  of the same episode during the existing edit.
+
+## Preserving arguments and occasions
+
+- Follow a memorable remark through any independent argument it develops.
+  Keep each distinct contribution at its own heading with shared source evidence.
+- Separate occasions by audience and purpose. Link a continuing dispute across works.
+- Preserve the speaker, target, stakes and strength of a claim in the core and
+  indexes. Repair a known error at its original location and in affected summaries.
+
+## Source-grounded editions
+
+- Ordinary distillation and upgrades use actual source encounters, fixed functions
+  and one offline completion record. No persona testing, recognition plan, judge,
+  score, rehearsal or review matrix. Preserve explicitly commissioned research separately.
+- Keep four ordinary v2 maintainer files. Consolidate legacy evidence, transfer
+  unique material, clear superseded paths and preserve historical bytes.
+- Allow a single attributed editorial conclusion or explicit reuse of a current
+  review. Bind new notes to current files. Ignore incidental Finder metadata
+  without admitting a hidden route.
+
+## Fixed framework and voice labels
+
+- Use two standing indexes and up to four framework and three voice files in
+  new and explicitly migrated personas. Questions select files and headings.
+- Record one exact home per contribution in map version 2. Keep separate uses of
+  the same passage together in the reading record. Preserve earlier layouts on addition.
+- Check case selection, report advisory loading costs and require source review of
+  the full runtime. Preserve the existing recognition budget and frozen inputs.
+
+## Question references and reading records (version 1)
+
+- Organize answers across works and trace each passage to its source with a short
+  parenthetical. Record inspected works and omissions outside the runtime files.
+- Check direct routes and attribution in both directions for new or explicitly
+  migrated packages. Keep legacy counts unknown. Size notices remain advisory.
+
+## Arguments in biographical writing
+
+- Follow commentary embedded in a life across chapters. Give explanations of
+  civilizations and institutions their own subject routes and locators.
+- Review the substantive claim and the author's method separately. Keep
+  historical judgments, attributed voices and comparisons in context.
+
+## Allocating space across arguments and cases
+
+- Estimate the main argument once and allow for the evidence each return adds.
+  Check the finished passages individually and compare a representative lookup
+  with the largest permitted load using the same counter.
+- Show the two largest distinct topics in the optional calculator. Omit the
+  combined estimate if the input lacks unique IDs. Individual estimates are unchanged.
+
 ## Source-based allocation for every runtime file
 
 - Remove the core's corpus-tier ceilings and the frameworks/voice upper clamps;

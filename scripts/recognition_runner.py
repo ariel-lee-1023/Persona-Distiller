@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eight-call recognition runner with frozen inputs, fresh contexts and resumable records."""
+"""Commissioned research only. Eight-call recognition runner with frozen inputs, fresh contexts and resumable records."""
 import argparse
 import json
 import os
@@ -10,9 +10,11 @@ import sys
 import time
 import urllib.request
 
-from workflow import Workflow, DispatchStopped, digest, file_hash, runtime_files, encoded
-from output_structure import STRUCTURE_REVISION, SCOPE, boundary_issues, structure_issues
-from recognition import DIMENSIONS, assess, delivery_status, require, nonempty
+import fixed_profile
+from runtime_snapshot import runtime_snapshot
+from workflow import Workflow, DispatchStopped, digest, file_hash, encoded
+from output_structure import STRUCTURE_REVISION, SCOPE, structure_issues
+from recognition import DIMENSIONS, assess, require, nonempty
 
 RUBRIC = {
     'dimensions': list(DIMENSIONS),
@@ -37,23 +39,6 @@ def save(path, value):
 
 def read(path):
     return json.loads(Path(path).read_text())
-
-
-def runtime_snapshot(root):
-    root = Path(root).resolve()
-    require((root / 'SKILL.md').is_file(), 'runtime SKILL.md missing')
-    issues = boundary_issues(root)
-    require(not issues, '; '.join(issues))
-    result = {}
-    for rel in runtime_files(root):
-        p = root / rel
-        require('transworld-identity' not in p.resolve().parts and 'fidelity-ledger' not in p.resolve().parts, 'runtime symlink exposes hidden assessment')
-        require(p.suffix == '.md', 'standard runtime references must be Markdown; keep assessment JSON outside runtime')
-        require(p.name not in ('provenance.md', 'recognition-profile.md', 'episodic.md'), 'assessment artifact in runtime')
-        text = p.read_text()
-        require(not re.search(r'transworld-identity/|fidelity-ledger/', text), 'runtime routes to hidden assessment artifacts')
-        result[rel] = text
-    return result
 
 
 def validate_plan(plan, legacy=False):
@@ -109,6 +94,8 @@ def validate_plan(plan, legacy=False):
 
 
 def freeze(runtime, plan, run, workflow, legacy_replay=False):
+    if plan.get('structure_revision') == STRUCTURE_REVISION:
+        require(isinstance(plan.get('runtime_routes', {}), dict), 'runtime_routes must be an object')
     validate_plan(plan, legacy=legacy_replay)
     wf = Workflow(workflow)
     state = wf.status()
@@ -117,6 +104,11 @@ def freeze(runtime, plan, run, workflow, legacy_replay=False):
     if plan.get('structure_revision') == STRUCTURE_REVISION:
         issues = structure_issues(runtime)
         require(not issues, '; '.join(issues))
+        # Apply the fixed contract to new assessments only. Replays use the
+        # exact inputs and explicit dependencies recorded at their own freeze.
+        if fixed_profile.uses_fixed(contents['SKILL.md'], runtime, runtime):
+            fixed_profile.inspect_fixed(runtime, runtime)
+            fixed_profile.check_plan(plan, contents)
     else:
         routes = plan.get('runtime_routes', {'scope': 'references/scope.md'})
         require(routes.get('scope') in contents, 'legacy replay scope contract required')

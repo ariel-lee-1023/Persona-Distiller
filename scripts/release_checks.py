@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+from output_structure import finder_metadata
 import math
 from behavioral_checks import check_behavioral
 
@@ -12,7 +13,7 @@ def file_hash(path):
 
 def runtime_hash(skill_root):
     root = Path(skill_root).resolve()
-    files = [root / 'SKILL.md'] + sorted(p for p in (root / 'references').rglob('*') if p.is_file())
+    files = [root / 'SKILL.md'] + sorted(p for p in (root / 'references').rglob('*') if p.is_file() and not finder_metadata(p))
     manifest = []
     for path in files:
         if not path.resolve().is_relative_to(root):

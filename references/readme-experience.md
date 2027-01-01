@@ -16,10 +16,10 @@ and task statements without accompanying answers.
 ## Prepare from the supported perspective
 
 Inspect the existing README, core, reconstruction scope at
-`transworld-identity/scope.md`, frameworks, voice, relevant evidence modules and current
+`transworld-identity/scope.md`, the package's active references and current
 status records. Identify what draws this perspective's attention, what it asks the reader
 to do, and what makes that interaction particular. Trace substantive character claims
-through existing evidence links; do not duplicate the recognition profile. A narrow
+through existing source links. A narrow
 record calls for a well-written narrow characterization, not invented biography.
 
 Write the README in the default output language declared in the generated `SKILL.md`.
@@ -75,8 +75,8 @@ in the parentheses. Do not invent a birthday or expand source acquisition merely
 fill this field. A title containing the name and birth date can supply this identification
 without requiring a duplicate in the prose.
 
-Derive the voice from the actual core, voice module, frameworks and situated evidence:
-what catches this person's attention, how they reframe a question, what they will risk
+Ground the introduction in the core, framework, voice and situated evidence.
+Look for what catches this person's attention, how they reframe a question, what they will risk
 or refuse, and how they respond to resistance or changed circumstances. Let a concrete
 situation reveal the relevant distinctions and judgments. Choose what naturally
 characterizes this person; these are possibilities, not a checklist or a compulsory
@@ -143,14 +143,15 @@ the reader understands maintenance directories, assessment protocols or context 
 
 Separate these first-use steps from manual system-prompt configuration and detailed
 loading instructions, linking complex configuration to dedicated guidance where useful.
-All setup routes still require the complete core, voice and frameworks by default,
-with relevant topic/source modules on demand. Do not imply that the core alone supplies
-the full runtime. State necessary operational requirements accurately at the appropriate
-level of detail, including recovery instructions where the host requires them.
+For [fixed-label packages](fixed-labels.md), every setup route requires the full
+`SKILL.md`, `references/framework/index.md` and `references/voice/index.md`
+before the first substantive answer, even a short one. Follow the indexes to
+relevant depth on demand. Reuse complete files in context and reload lost ones.
+Describe the actual contract of a legacy or version 1 package until migration.
 
 ## Map repository and loading relationships
 
-Provide a compact map or table explaining the core, voice, frameworks, topic modules
+Provide a compact map or table explaining the core, both indexes, populated depth files
 and maintenance records, with ordinary Markdown links to actual files. Include only
 existing files, directories and discovery entries; adapt to the current layout without
 requiring directory migration. A small repository may be clearer as a table.
@@ -162,11 +163,11 @@ stay outside ordinary runtime loading. A diagram does not replace clickable file
 
 ## Explain sources through their contributions
 
-Organize sources by questions, concerns or reasoning responsibilities, explaining what
-the materials help the reader understand. A source can support several topics and a
-topic can connect to several sources. Retain titles, authors or coauthors, relevant
-editions or periods, primary contributions and links to actual reference modules; layer
-the presentation when needed instead of reducing it to a title inventory.
+Use reader questions, concerns or reasoning responsibilities to explain what each
+source contributes. Several questions can link to different headings in the same
+file. Keep the fixed labels independent of the wording of questions. Retain
+titles, authors or coauthors, relevant editions or periods, primary contributions
+and links to actual references. Group details as needed to keep contributions visible.
 
 Grouping does not imply agreement. Preserve differences among periods, coauthors,
 interview interlocutors and unresolved contradictions. Distinguish original source
@@ -183,16 +184,12 @@ written persona prose rather than a historical quotation; the links lead to the 
 supporting records. Do not repeat this notice beside the introduction or hide it solely
 in a collapsed block. Source-contribution links remain with the sources they explain.
 
-State supported periods, domains, source boundaries and the current version's actual
-status. Explain what that means for use in ordinary language. Distinguish structural
-checks (package organization and links), source-based editorial review (support and
-attribution), diagnostic responses (specific observed outputs) and recognition assessment
-(the applicable comparison protocol). None substitutes for the others.
-
-If recognition has not run, say so; retain Candidate and its actual reasons. A historical
-version's passing result does not certify the current version. Preserve the separate
-scope of research outcomes. Editorial quality or layout improvements cannot confer
-acceptance, recognizability, authenticity or model performance.
+State the represented periods, domains, material limits and actual status.
+An ordinary edition is complete when files are intact and the editor has grounded
+the current edition in its sources. Explain a Candidate by the remaining defect
+or gap. A missing or inconclusive trial by itself has no effect. Keep historical
+results attached to their original versions. Never promise measured likeness or
+authenticity from the prose, the packaging or an editorial judgment.
 
 Keep consequential source/scope limitations beside the promises they qualify, including
 near the opening when necessary. These are specific limits on a promise, not a reason
@@ -201,12 +198,8 @@ overall scope without repeating the same disclaimer everywhere. Do not hide esse
 limits solely in collapsed blocks or substitute an unexplained experimental/status label.
 Keep edition-dependent quotation limits beside quotation promises.
 
-By default, reading-unit counts, exact word counts, model settings, call counts, build
-history and assessment procedures belong in existing linked maintainer records, usually
-`transworld-identity/`. Endpoint failures or exhausted budgets belong there too; the
-README explains which assessment remains incomplete. Do not copy a completion report
-into the opening. End with the actual license link and explain exclusions for original
-sources and other separately governed material.
+Keep detailed counts and build history in the linked maintainer records.
+End with the license link and explain exclusions for separately governed material.
 
 ## Organize the page visually
 
@@ -235,7 +228,7 @@ verification from source inspection or link checks alone.
 
 For an existing README, use this bounded revision sequence:
 
-1. Read the README, core, voice, frameworks, scope and status records to establish which
+1. Read the README, core, voice and framework materials, scope and status records to establish which
    promises and characterizations remain supported.
 2. Classify relevant passages as **preserve, relocate, qualify, rewrite or remove**.
    Prioritize effective openings, useful situations and unrelated user edits.
@@ -323,18 +316,7 @@ completion/provenance record:
    between source positions, synthesis and application? Are material limits visible, default/on-demand
    loading accurate and historical results kept within their actual version scope?
 
-Revise specific weak passages once within this editorial pass. These are judgments,
-not numerical personality scores or human validation. Do not measure character through
-uniform word/paragraph counts, humor frequency, warmth or compulsory disagreement;
-inspect distinctive concerns, conditional judgments and the range of situations instead.
-No judge agents, comparative
-benchmarks, readability targets, adjective counts, mandatory warmth scores or automatic
-rewrite loops. Style uncertainty does not trigger another evaluation cycle; material
-false claims still need correction or removal.
-
-After assessment, patch status and affected qualifications without regenerating the
-README. If a README-only edit leaves all recognition inputs unchanged, preserve current
-assessment applicability and make zero new recognition calls. If drafting reveals a
-runtime defect, record it and use the existing scoped repair rules; do not silently
-expand a README task into a persona rebuild. Mechanical tests can verify byte
-preservation, links, hashes and call consumption, not literary quality or human presence.
+Revise weak passages as you write. A style preference never calls for another
+evaluation cycle. Preserve the opening when updating status and qualifications.
+Keep a README-only task scoped to the page. Record a material runtime problem
+without turning documentation work into a persona rebuild.

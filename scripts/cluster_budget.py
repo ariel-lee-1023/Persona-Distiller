@@ -358,14 +358,17 @@ def main():
             % (r["cluster_id"], "; ".join(over))
         )
 
-    if len(rows) > 1:
-        worst = max(r["budget"] for r in rows)
+    ids = {r["cluster_id"] for r in rows}
+    if len(rows) > 1 and ("?" in ids or len(ids) != len(rows)):
+        print("\nCombined estimate omitted. Supply distinct cluster IDs to compare two topics.")
+    elif len(rows) > 1:
+        first, second = sorted(rows, key=lambda r: r["budget"], reverse=True)[:2]
         print()
         print(
-            "Formula-only load estimate for two topic modules:\n"
-            "core_budget + 2 x %d + voice.md + frameworks.md.\n"
-            "Use measured final files to report actual loading cost."
-            % worst
+            "Formula-only estimate if the two largest topics can load together:\n"
+            f"{first['cluster_id']} ({first['budget']}) + {second['cluster_id']} ({second['budget']})"
+            f" = {first['budget'] + second['budget']} estimated topic tokens.\n"
+            "Count the core and both standing indexes once. Measure the actual files selected for each case."
         )
 
     if args.json:

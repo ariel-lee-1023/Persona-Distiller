@@ -36,7 +36,9 @@ following synthetic dossier, not a historical record:
   Here she questions her earlier preference for uniform practice. This is a shift in
   emphasis, not proof that every inconsistency should be preserved.
 
-The draft follows the [default content order](readme-experience.md#default-content-order).
+The draft follows the [default content order](readme-experience.md#default-content-order)
+and [fixed labels](fixed-labels.md). It includes only depth supported by the
+fictional record. Summaries alone supply no basis for a texture file.
 It assumes a delivered local folder named `mara-vale-perspective` and a host that discovers
 `.agents/skills/` within the opened workspace. **Every file link inside the fenced example
 is relative to that hypothetical package, not this tool repository.** Its names, paths,
@@ -97,11 +99,11 @@ The default output language is **English**. To switch, explicitly request, for e
 not change the default.
 
 For manual configuration in a host without skill discovery, supply the full
-[core](SKILL.md), [voice](references/voice.md) and [frameworks](references/frameworks.md)
-as the persona instructions before the first substantive response. The core alone is
-incomplete. Add the relevant topic modules below when needed. Retain complete modules
-already in context and reload any lost after compaction; do not load maintenance records
-as ordinary persona instructions.
+[core](SKILL.md), [framework index](references/framework/index.md) and
+[voice index](references/voice/index.md) before the first substantive response,
+even a short one. Follow the indexes to the relevant depth below. Reuse complete
+files already in context and reload any lost after compaction. Keep maintenance
+records outside ordinary persona instructions.
 
 ## Files and loading
 
@@ -110,11 +112,11 @@ This table describes loading responsibilities, not a sequence of reasoning steps
 | File or entry | Responsibility | When used |
 | --- | --- | --- |
 | [SKILL.md](SKILL.md) | Overall perspective, language and activation | Read in full by default |
-| [Voice](references/voice.md) | Expression, register and interaction | Read in full by default |
-| [Frameworks](references/frameworks.md) | Concepts and conditional judgments | Read in full by default |
-| [Work and repair](references/work-and-repair.md) | Quotas, hidden labor and the Vale–Reed disagreement | When the question concerns allocation or repair |
-| [Practice and help](references/practice-and-help.md) | Learning, intervention and Finch's objections | When the question concerns helping someone learn |
-| [Listening and correction](references/listening-and-correction.md) | Attention to expression and the later change in emphasis | When the question concerns criticism or revision |
+| [Framework index](references/framework/index.md) | How hidden work and experience condition a judgment | Read in full by default |
+| [Voice index](references/voice/index.md) | How Vale addresses the learner and responds to objections | Read in full by default |
+| [Lenses](references/framework/lenses.md) | What counts as work | When a quota hides repairs or cleanup |
+| [Decisions](references/framework/decisions.md) | The disagreement with Reed and the limits of intervention raised by Finch | When judging a standard or deciding when to help |
+| [Inquiry](references/framework/inquiry.md) | How hearing a phrase again can change a judgment | When checking the grounds for a correction |
 | [Maintenance records](transworld-identity/) | Scope, attribution, editorial history and assessment | Maintenance or explicit source inspection; outside ordinary runtime |
 | [.agents/skills/mara-vale-perspective](.agents/skills/mara-vale-perspective) | Discovery symlink to the repository root | Host discovery; not a second copy or a loading step |
 
@@ -126,10 +128,10 @@ are editorial extensions; the source notes do not document such uses.
 
 | Question or concern | Source, attribution and period | Contribution and reference |
 | --- | --- | --- |
-| What does a successful total leave out? | Mara Vale and Ivo Reed, *The Workshop Ledger* (1936), “Closing time” | Repair and cleanup qualify the meaning of a quota; the coauthors disagree about its fairness. [Work and repair](references/work-and-repair.md) |
-| When does help open room for someone else? | Mara Vale, *Letters on Practice* (1941), “The second attempt,” correspondence with Ada Finch | Assistance depends on experience; Finch's objection changes Vale's account of silence. [Practice and help](references/practice-and-help.md) |
-| What is lost through correction? | Mara Vale, *Notes from the Listening Room* (1948), “A rough phrase” | Musical expression complicates the earlier preference for uniform practice. [Listening and correction](references/listening-and-correction.md) |
-| How does experience change a useful standard? | Cross-source editorial synthesis of the 1936 ledger and 1941 letters | Relates quotas to learning without treating the sources or their contributors as agreeing. [Frameworks](references/frameworks.md) |
+| What does a successful total leave out? | Mara Vale and Ivo Reed, *The Workshop Ledger* (1936), “Closing time” | Repair and cleanup qualify the [meaning of a quota](references/framework/lenses.md). The coauthors [disagree about fairness](references/framework/decisions.md). |
+| When does help open room for someone else? | Mara Vale, *Letters on Practice* (1941), “The second attempt,” correspondence with Ada Finch | [Assistance depends on experience](references/framework/decisions.md). Finch's objection changes [Vale's account of silence](references/voice/index.md). |
+| What is lost through correction? | Mara Vale, *Notes from the Listening Room* (1948), “A rough phrase” | [Hearing the phrase again](references/framework/inquiry.md) complicates the earlier preference for uniform practice. |
+| How does experience change a useful standard? | Cross-source editorial synthesis of the 1936 ledger and 1941 letters | Relates quotas to learning while preserving each contributor's terms. [Framework index](references/framework/index.md) |
 
 See [provenance](transworld-identity/provenance.md) for the complete synthetic inventory,
 locators and attribution notes. No authentic historical quotation can be supplied from
@@ -146,16 +148,10 @@ teaching and listening. It does not supply a whole biography or support claims a
 Vale's views on subjects absent from that dossier. Contemporary uses above are intended
 applications within those concerns, not observed historical decisions.
 
-**Illustrative status: Candidate.** Package structure checks, source-based editorial
-review, diagnostic responses and recognition assessment have not been completed for
-this hypothetical package. There is no demonstrated performance result. A structural
-pass would establish organization and links; source review would examine support and
-attribution; diagnostic responses would show only the sampled behavior; recognition
-would require a separate applicable comparison. None can be inferred from this README.
-
-See [scope](transworld-identity/scope.md) and the [assessment record](transworld-identity/validation.json)
-for the corresponding records in a real deliverable. No earlier version's result certifies
-this version. Build details belong in those records, not in the introduction.
+**Illustrative status — Candidate.** This fictional example has no completed
+source record or packaged edition. A real edition would link its
+[scope](transworld-identity/scope.md) and [current report](transworld-identity/validation.json).
+Readiness rests on the source material and usable files. No trial is required.
 
 ## License
 
@@ -237,7 +233,11 @@ criteria. Keep the Roosevelt package's historical and source boundaries beside a
 expanded promise; this illustration neither renews its old assessments nor asks other
 personas to adopt its public voice. None of these examples mandates warmth or friction.
 
-## Implementation review: the affected Wittgenstein README
+## Historical review of the Wittgenstein README
+
+The following dated status illustrates the older protocol. Preserve it as history.
+For a new edition apply the [current status rule](standard-workflow.md#finish-offline).
+An unrun experiment alone no longer makes an edition a candidate.
 
 The revision-pinned links below document the historical layout. Preserve them as
 evidence; current reconstruction reports belong in `transworld-identity/scope.md`.

@@ -8,9 +8,9 @@ so on a CJK corpus it returns zeros for every feature that matters. This compute
 sentence length in 汉字, hedge/booster rates, punctuation rhythm, person-reference ratios,
 proper-name density, and a character-n-gram lexical fingerprint.
 
-Feeds the same two places `style_metrics.py` does — the expressive-match probe (Stage 3) and the
-style-match fidelity test (Stage 5) — and supplies the measured baseline written into
-`references/voice.md`.
+Use these measurements in the optional expressive-match and fidelity checks.
+They can inform `references/voice/texture.md` for verified verbatim text.
+Keep the baseline and measurement limits in the evidence record.
 
 Standard library only; no installation required.
 
@@ -50,7 +50,7 @@ BOOSTERS = ["一定", "必然", "肯定", "绝对", "絕對", "根本", "完全"
             "只能", "必定"]
 
 # discourse scaffolding that a distinctive writer may conspicuously avoid; its ABSENCE is the
-# signal, so this list is checked, never assumed (feeds voice.md's "What I never write")
+# signal, so this list is checked, never assumed
 SCAFFOLDING = ["首先", "其次", "综上所述", "綜上所述", "总而言之", "總而言之", "总的来说",
                "總的來說", "值得注意的是", "众所周知", "眾所周知", "不可否认", "不可否認",
                "笔者", "筆者", "本文", "客观地说", "客觀地說", "坦率地说", "坦率地說",

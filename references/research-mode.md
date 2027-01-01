@@ -4,6 +4,10 @@ Research is optional and separate from ordinary acceptance. Record the user's ex
 request, study scope and fixed call/source/time budget before dispatch. Requests to
 upgrade or meet the latest ordinary standard do not authorize research.
 
+For an expressly requested bounded machine comparison, use the
+[commissioned comparison](commissioned-comparison.md) and [recognition protocol](recognition-protocol.md).
+Keep its report separate from ordinary source-based delivery.
+
 The existing [evaluation runner](evaluation-runner.md), [behavioral protocol](behavioral-evaluation.md),
 [fidelity tests](fidelity-tests.md), [release artifacts](release-evidence.md),
 [class-specific scorer](scoring.md) and [register measurements](register-evidence.md)

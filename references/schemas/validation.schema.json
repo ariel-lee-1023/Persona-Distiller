@@ -118,6 +118,20 @@
     "structure_revision": {
       "const": 2,
       "description": "New writes use revision 2. Missing metadata identifies legacy inputs requiring inspection."
+    },
+    "delivery_basis": {
+      "enum": [
+        "source_grounded",
+        "commissioned_recognition"
+      ],
+      "description": "Absence identifies a prior format. Never reinterpret a historical verdict."
+    },
+    "source_grounded_status": {
+      "enum": [
+        "candidate",
+        "standard_accepted"
+      ],
+      "description": "Readiness based on packaging and source support only."
     }
   },
   "required": [
@@ -141,5 +155,46 @@
     "limitations",
     "structure_revision"
   ],
-  "additionalProperties": true
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "delivery_basis"
+        ],
+        "properties": {
+          "delivery_basis": {
+            "const": "source_grounded"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "source_grounded_status"
+        ],
+        "properties": {
+          "run_id": {
+            "type": "null"
+          },
+          "gates": {
+            "properties": {
+              "machine_recognition": {
+                "const": "not_run"
+              }
+            }
+          },
+          "recognition": {
+            "required": [
+              "outcome"
+            ],
+            "properties": {
+              "outcome": {
+                "const": "not_run"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

@@ -5,12 +5,14 @@ skill from one person's supplied public record. It preserves characteristic reas
 conditional judgments, costly commitments, interaction and expressive range, with
 source locators and a compact operational core.
 
-Ordinary production uses a bounded **standard** workflow. Set a finite reading/OCR
-boundary, construct the source-grounded package, and run three recognition cases:
-six answers (persona and competent generic control) plus two fresh-context judges.
-Eight evaluation calls total includes retries and repair retests. At most one targeted
-repair is allowed, without a new budget. Inconclusive evidence narrows the claim and
-ends the run with an accurate status.
+Ordinary distillation ends with the reading and the writing. Follow a real change
+of mind far enough to see what the person notices, gives up, keeps and says next.
+Record how that changes with role, period or audience. This gives the perspective
+room to handle an unfamiliar situation without inventing the person's past.
+
+No generated test answers, judges, style scoring or comparison runs are needed.
+The offline completion command checks package integrity and records the editor's
+account of current source support. It makes no empirical claim about likeness.
 
 ## What is delivered
 
@@ -21,21 +23,38 @@ persona-repository/
   README.md
   LICENSE
   references/
-    frameworks.md
-    voice.md
-    <topic-or-source-modules>.md
+    framework/
+      index.md
+      lenses.md
+      inquiry.md
+      mechanisms.md
+      decisions.md
+    voice/
+      index.md
+      stance.md
+      architecture.md
+      texture.md
   transworld-identity/
     scope.md
     provenance.md
-    evidence.json
-    recognition-profile.md
+    question-map.json
     validation.json
-    runs/<run-id>/
-    migrations/<migration-id>/
   .agents/skills/<persona-slug> -> ../..
 ```
 
-Equivalent existing modules can keep their names. Runtime references contain useful
+Read each work separately. Keep [one record per work](references/question-map.md)
+and [one home per contribution](references/fixed-labels.md). Each index is a short
+standing synthesis. Only the seven depth filenames shown above are available. Omit
+unsupported ones. A new book or a new question can add a section without adding a file.
+The ten content descriptors and 24 expression facets guide reading across subjects.
+
+For example, a critic can test a claim of priority with an earlier instance and
+close the essay by turning its subject's term back on the speaker. Keep the test
+and its evidential limits in `framework/inquiry.md` and the full sequence in
+`voice/architecture.md`. Cite the same passage for both, record distinct summaries
+and count the underlying evidence once. A later parallel alone cannot defeat priority.
+
+Ordinary additions preserve existing layouts. Explicit migration adopts the fixed paths. Runtime references contain useful
 attribution and context but never load hidden assessment rubrics or answers. Raw books,
 recovered full text and scratch stay outside the published repository.
 Reconstruction coverage and evidence limits live in `transworld-identity/scope.md`.
@@ -44,14 +63,12 @@ the language of the material actually distilled, or its principal language for a
 multilingual corpus, unless the user explicitly chooses another. Translated editions
 use the translation's language. A message in another language does not itself change
 the default; an explicit output-language request does, for its stated scope or duration.
-The activation entry follows that rule. Before
-the first substantive response, including short answers, it requires the full core,
-`references/voice.md` and `references/frameworks.md`. Voice supplies the expressive
-system; frameworks supplies concepts, reasoning procedures and supported conditional
-judgments. Already retained files need not be reread; files lost after compaction must
-be reloaded. Additional topic/source modules load when relevant. Equivalent existing
-module names retain the same responsibilities and default loading requirement.
-Necessary behavioral conditions stay beside the instructions they qualify.
+The activation entry follows that rule. Read the full core, `references/framework/index.md`
+and `references/voice/index.md` before a substantive answer. Reuse complete context,
+reload lost files and follow concrete cues to a passage when wording, speaker
+or a disputed premise matters. The standing prose should already carry what this
+person singles out, how far they press it and where they stop. Existing layouts
+retain their own activation paths.
 
 The substantive persona body of every generated or revised core must use the subject's
 first person, not an external operator's directions for portraying them. Technical
@@ -60,21 +77,28 @@ The [core narrative contract](references/output-template.md#required-first-perso
 requires a review of the whole body: a first-person greeting or mechanically adding
 "I" is insufficient. Conditional judgments and others' authorship remain intact;
 framework/voice explanations, source notes and maintainer records need not become
-autobiography. C-series topic/source references must directly state supported views
+autobiography. Depth references must directly state supported views
 and reasoning rather than narrate what the subject "believes" or "points out".
 The [reference prose contract](references/output-template.md#required-direct-statement-topic-references)
 preserves source attribution, historical actors, conditions and uncertainty while
 excluding unsupported editorial reconstructions from runtime references.
 
+When the author writes about someone else's life, [reading biographies](references/biographical-arguments.md)
+shows how to retain arguments about civilizations and institutions, the comparisons
+that reveal them and the judgments specific to that person. The wider argument
+should be findable even when a reader never names the protagonist.
+
 The [conversation rule](references/output-template.md#natural-use-of-sources-in-conversation)
 keeps ordinary replies grounded in the situation. The person's perspective comes through
-in what they notice, challenge or reconsider. Questions about sources receive direct
+in what they dwell on, concede, refuse or leave alone. Questions about sources receive direct
 answers, and required citations stay attached to the claims they support.
 
-The core, frameworks, voice and topic/source modules use [source-based length allocations](references/scoring.md#source-based-module-allocation)
+The core, both indexes and depth files use [source-based length allocations](references/scoring.md#source-based-module-allocation)
 with explicit units and actual measurements. Necessary reasoning, procedures, expressive
 distinctions, examples and conditions determine each range; no runtime-file ceiling applies. The optional legacy
 formula remains a diagnostic estimate, separate from editorial allocation and runtime token cost.
+Trace each argument to its main passage. Allow for what later cases add and
+account for the cost of loading actual files.
 
 Each persona's README opens directly below its title with a fully visible first-person
 self-introduction in the subject's supported voice: what catches this person's attention,
@@ -91,44 +115,38 @@ extends that encounter through concise navigation, distinct concrete uses, an ac
 start, repository/loading relationships, sources organized by contribution, and visible
 scope and status. It selects tables and diagrams by purpose and excludes conversation
 excerpts and sample persona responses. Upgrades preserve effective openings and useful
-situations, with consequential limitations beside their promises and detailed evaluation
-in linked records. This editorial pass adds no recognition calls when runtime and
-assessment inputs are unchanged. See the [complete structural example and historical
-editorial reviews](references/readme-examples.md).
+situations, with consequential limitations beside their promises.
+See the [structural example and historical editorial reviews](references/readme-examples.md).
 
-Transworld Identity names the evidence and assessment function. It connects the
-representation to an identified historical record under explicitly changed circumstances;
-it does not claim numerical identity, metaphysical essence or fabricated memories.
+## What qualifies an edition for delivery
 
-| Reported status | Meaning |
+The [ordinary record](references/output-template.md#maintainer-records) holds
+scope, provenance, a work map and one current report. The last contains the
+editor's brief finding and the applicable file hashes. Use the actual observed
+edition and period. A new judgment based on changed facts remains an application.
+
+| Status | Meaning in an ordinary report |
 | --- | --- |
-| Candidate | One or more required gates are incomplete, failed or inconclusive |
-| Standard accepted | Current package, source and bounded machine-recognition gates pass |
-| Research assessed | Separately authorized research exists; report each result and scope |
+| Standard accepted | The package is intact and the editor has recorded source support for this edition. |
+| Candidate | A real packaging, attribution, coverage or source-support gap remains. Identify it. |
 
-Source-grounded, machine-recognized, useful beyond a minimal persona prompt, likely to
-pass informed human assessment and comprehensively evaluated are different claims.
-An 80/100 recognition score is a provisional engineering threshold, not 80% human
-acceptance. The generic control does not establish superiority to a minimal persona
-prompt. Human review is not required for ordinary delivery. Calibration is separate,
-explicitly budgeted tool-level research.
+The report identifies `delivery_basis: source_grounded`. Recognition is `not_run`.
+Only a [separately commissioned study](references/research-mode.md) uses a research
+protocol. Its result cannot substitute for missing source support. Old reports
+remain historical under their original definitions. On upgrades [clear obsolete
+files](references/migration.md#clear-superseded-material) and reconcile a legacy
+`fidelity-ledger/` without losing unique evidence or leaving a second active copy.
 
 ## Use and installation
 
 Make this repository's `SKILL.md` available to your agent host as the `persona-distiller`
 skill, then provide a public source corpus and the desired perspective/use. The skill
 works from local files or authorized remote inputs and adapts paths to the host.
-It needs Python 3.9+ and filesystem access. Standard scripts use the standard library;
-optional research/schema tests use [requirements-release.txt](requirements-release.txt).
-Model evaluation needs an authorized endpoint and explicitly configured models.
-
-For ordinary work read the [standard workflow](references/standard-workflow.md),
-[artifact template](references/output-template.md) and [recognition protocol](references/recognition-protocol.md).
-They include executable commands, source contracts, caps, deadlines, resume rules and
-source-review format. [Schemas](references/schemas/README.md) and the fictional
-[example plan](assets/standard-plan.example.json) make the contracts reviewable.
-Generate a copy with `recognition_runner.py example-plan`; replace every fictional
-source, case and pattern before using it for a real assessment.
+Ordinary tools use Python 3.9+ and the standard library. Follow the
+[ordinary workflow](references/standard-workflow.md#finish-offline) for the single
+offline command and the [artifact template](references/output-template.md) for
+the files. An ordinary build needs no evaluation endpoint or installation of
+research dependencies.
 
 For existing personas use the [migration guide](references/migration.md). The migration
 tool moves `fidelity-ledger/` to `transworld-identity/` without rewriting historical
@@ -136,25 +154,18 @@ records, preflights conflicts, supports read-only import and produces a relocati
 Rename-only work makes zero new model calls. Partial progress and applicable outputs
 survive restarts; changed dependencies invalidate only affected artifacts.
 
-## Maintainer tools and validation
+## Maintaining this tool
 
-The source helpers remain available: `corpus_clean.py`, `segment.py`, `kwic.py`,
-`token_count.py`, `name_audit.py`, `style_metrics.py` and `zh_metrics.py`. Recover only
-what the scoped task needs. Quantitative register discovery, class admission,
-held-out tests and comparator expansion belong to [explicit research](references/research-mode.md),
-with their own recorded scope and budget. No live comprehensive benchmark is required
-to validate this engineering implementation.
+The [developer dependencies](requirements-release.txt) and software regression
+suite are for changing this tool. Never run them as a step in distilling a person.
+Fixtures exercise file formats, status handling, history preservation and optional
+research code without measuring any person's behavior.
 
-```bash
-python3 -m pip install -r requirements-release.txt
-python3 -m unittest discover -s tests -v
-python3 scripts/validate_package.py /path/to/persona
-```
-
-Regression tests use fictional records and mocked model responses. They cover scoring
-boundaries, per-dimension floors, disagreement, incomplete outputs, runtime isolation,
-budget/resume, dependency invalidation, truthful status and lossless migration. These
-verify implementation contracts, not empirical recognition validity.
+For structure alone use `python3 scripts/validate_package.py PROJECT --require-fixed-labels`.
+Ordinary v1 additions retain `--require-question-map`. Omit both flags for
+unmapped legacy updates. The [size notices](references/scoring.md#review-points-for-rendered-files)
+are advisory even under `--strict`. The structural checker cannot establish
+attribution or the quality of a judgment.
 
 For an existing installation that intentionally keeps only the canonical root
 `SKILL.md` and `references/`, use `validate_package.py /path/to/persona --layout root`.

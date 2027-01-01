@@ -1,7 +1,6 @@
 # Optional evaluation runner
 
-This multi-step runner is **research only**. Standard builds use
-[recognition_runner.py](../scripts/recognition_runner.py) and the
+This multi-step runner is **research only**. Ordinary work uses only the
 [standard workflow](standard-workflow.md). Initialize research explicitly with a
 fixed authorized budget. All predictions, grading, continuations and retries share it.
 
@@ -15,7 +14,7 @@ provider `usage`. Credentials are not logged. Use material authorized for that e
 Only after a user requests comprehensive evaluation, record the fixed allowance:
 
 ```bash
-python3 scripts/workflow.py init transworld-identity/research.sqlite \
+python3 scripts/workflow.py init /path/to/private-work/research.sqlite \
   --runtime /path/to/runtime-skill --plan research-plan.json --mode research \
   --budget 40 --authorization "User explicitly requested comprehensive evaluation with 40 calls"
 ```
@@ -80,8 +79,7 @@ Human review of saved evidence makes no model call.
 `export-persona` is research-only. It combines the existing paired projection and
 behavioral fragments from resolved, sealed grade runs. Standard records feed the
 separate completion report and cannot masquerade as research exports. Keep original
-and partial results. See [standard-workflow.md](standard-workflow.md) for completion,
-external/delegated accounting, stop commands and enforcement limits. Unit tests use
+and partial results. See [research mode](research-mode.md) for scope and accounting. Unit tests use
 mock responses; they establish dispatch mechanics, not real persona fidelity.
 
 ## Reconstruction scope and protocol compatibility

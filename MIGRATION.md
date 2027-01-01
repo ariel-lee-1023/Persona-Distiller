@@ -1,28 +1,29 @@
-# Migration to bounded production and Transworld Identity
+# Upgrade a persona without testing it
 
-The current standard replaces ad hoc lightweight samples with a three-case machine
-recognition gate: six fresh answer contexts and two fresh judge contexts within eight
-total evaluation calls. Standard acceptance requires package integrity, source integrity
-and applicable recognition passes. Otherwise report Candidate, retaining usable work.
-Research outcomes are separately scoped; old results are not converted into recognition
-scores or probabilities of human acceptance.
+Follow [incremental migration](references/migration.md) and [clear superseded
+files](references/migration.md#clear-superseded-material) as part of the upgrade.
+Retain the real reading position and coverage. Remove retired testing requirements
+from active instructions, jobs and delivery steps. Cancel no unrelated work and
+leave independent research intact.
 
-Follow [incremental migration](references/migration.md) for existing personas and
-[standard workflow](references/standard-workflow.md) for first adoption, resume and repair.
-Do not rebuild every module or re-OCR a corpus merely because the standard changed.
+The [ordinary record](references/output-template.md#maintainer-records) has four
+files for v2. Finish [offline](references/standard-workflow.md#finish-offline)
+using current source support and an intact package. Leave every prior result
+attached to its original inputs and meaning. A former Candidate awaiting only
+a comparison may finish its next edition on current editorial support alone.
+Do not relabel the old report.
 
 README upgrades follow the [reader experience contract](references/readme-experience.md).
 Preserve effective introductions, narrator, examples and the existing language. Recover
 flattened prose selectively from available history against current scope, retaining
-current installation and status. README-only changes with unchanged recognition inputs
-preserve assessment applicability and consume zero new recognition calls.
+current installation and status. README-only changes preserve the existing edition status.
 
 `migrate_identity.py` relocates `fidelity-ledger/` to `transworld-identity/`, preserving
 bytes and historical hashes, updating active routes and recording a relocation map.
 Operational audit scripts in the evidence directory are updated with their exact
 originals archived and their before/after hashes recorded; scripts in historical run
 and archive trees remain untouched. Already renamed directories can repair these audit
-scripts as well. Execute the canonical audit to verify the migration.
+scripts as well. Check active links and original bytes.
 It preflights file and directory conflicts, preserves unrelated files and never generates
 model answers. Read-only import is available for a separately unpacked repository/archive.
 Historical manifests retain original paths; the resolver maps them without rewriting
@@ -30,17 +31,10 @@ history. Keep no duplicate live evidence tree.
 
 Historical `fidelity.json`, source extractions, style statistics, answers and transcripts
 remain evidence of their original inputs/protocol. Unknown fields stay unknown. Keep
-whole-package results attached to their actual revision. New standard artifacts are
-`evidence.json`, `recognition-profile.md`, `validation.json` and frozen `runs/<run-id>/`.
-A pure directory rename requires structural/path checks and an applicability record,
-not a new behavioral run. First adoption of recognition uses the bounded protocol.
-
-Existing old SQLite workflow databases remain readable for accounting. Do not resume
-an old ad hoc standard suite as if it were recognition. A separately scoped adoption
-uses a new recorded contract; successful exact requests may be imported with original
-lineage, while old lightweight requests normally do not match the new protocol.
-Within the same standard run, reuse the same ledger across interruptions and the one
-repair pass; never initialize another to reset consumption.
+whole-package results with their original revisions. Never recreate a comparison
+plan, diagnostic profile, run directory or database for an ordinary update.
+Old studies may remain recoverable without being part of the current deliverable
+requirements.
 
 The old multi-step `evaluation_runner.py` now dispatches only explicitly configured
 research workflows. Existing strict research schemas and hashes retain their meaning.
@@ -50,4 +44,4 @@ rather than resolving source contradictions through class/rank/ID order.
 For older pre-3.0 research artifacts, preserve originals. Research partitioning and
 schema migration remain documented in [release evidence](references/release-evidence.md)
 and [schema index](references/schemas/README.md); missing research fields need not be
-reconstructed to deliver an ordinary candidate or perform a rename-only migration.
+reconstructed to deliver an ordinary edition or perform a rename-only migration.

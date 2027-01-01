@@ -8,6 +8,11 @@ SCOPE = 'transworld-identity/scope.md'
 ASSESSMENT = {'transworld-identity', 'fidelity-ledger'}
 
 
+def finder_metadata(path):
+    """Only a plain Finder index is invisible to the runtime under references/."""
+    return path.name == '.DS_Store' and not path.is_symlink() and path.is_file()
+
+
 def local_targets(text):
     targets = set(re.findall(r'\[[^\]]*\]\(\s*(<[^>]+>|[^\s)]+)(?:\s+[^)]*)?\)', text))
     targets.update(re.findall(r'^\s*\[[^\]]+\]:\s*(<[^>]+>|\S+)', text, re.M))
@@ -34,6 +39,8 @@ def boundary_issues(root):
     issues = []
     files = [root / 'SKILL.md'] + list((root / 'references').rglob('*'))
     for path in files:
+        if path.name == '.DS_Store' and not finder_metadata(path):
+            issues.append('invalid Finder metadata path: ' + str(path.relative_to(root)))
         if not path.is_file():
             continue
         if not path.resolve().is_relative_to(root) or ASSESSMENT.intersection(path.resolve().parts):

@@ -42,8 +42,8 @@ class BoundedWorkflowTests(unittest.TestCase):
         return runner.predict(self.skill, self.suite, self.root / 'runs', 'https://example.invalid',
                               'mock', workflow=self.wf, client=self.client)
 
-    def test_legacy_research_runner_cannot_substitute_for_standard_recognition(self):
-        with self.assertRaisesRegex(ValueError, 'recognition_runner'):
+    def test_research_runner_rejects_ordinary_jobs_without_dispatch(self):
+        with self.assertRaisesRegex(ValueError, 'commissioned research mode'):
             self.predict()
         self.assertEqual(self.wf.status()['consumed'], 0)
 

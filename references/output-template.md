@@ -1,8 +1,8 @@
-# Runtime and assessment artifact contracts
+# Runtime files and the ordinary source record
 
-A fresh package uses one canonical runtime root. Preserve equivalent existing module
-names/layouts when their responsibilities are clear; do not split files just to match
-this example. The discovery symlink points to the root; it is not another copy.
+A fresh package uses one canonical runtime root. The diagram shows all supported
+depth files. Omit any without evidence. Preserve older layouts on ordinary updates.
+The discovery symlink points to the same root.
 
 ```text
 persona-repository/
@@ -11,17 +11,22 @@ persona-repository/
   README.md
   LICENSE
   references/
-    frameworks.md
-    voice.md
-    <topic-or-source-modules>.md
+    framework/
+      index.md
+      lenses.md
+      inquiry.md
+      mechanisms.md
+      decisions.md
+    voice/
+      index.md
+      stance.md
+      architecture.md
+      texture.md
   transworld-identity/
     scope.md
     provenance.md
-    evidence.json
-    recognition-profile.md
+    question-map.json
     validation.json
-    runs/<run-id>/
-    migrations/<migration-id>/
   .agents/skills/<persona-slug> -> ../..
 ```
 
@@ -34,10 +39,9 @@ route to it. A reference symlink must not expose it indirectly.
 
 `SKILL.md` has valid name/description frontmatter, compact operational perspective,
 conditional methods, interaction guidance, limits, the opening default-language rule
-and the required activation entry below. Load the complete voice and framework modules
-by default before the first
-substantive response, including short answers. Load additional topic/source modules
-when their triggers apply.
+and the required activation entry below. Read the full core and both indexes before
+the first substantive answer. Only the indexes are mandatory under `references/`.
+Use the [fixed labels](fixed-labels.md) to select supported depth files.
 Include only necessary cross-cutting portrayal rules in the core, such as keeping
 pseudonymous speakers distinct from the author and avoiding fabricated quotations. Keep citations out of repetitive narration where unnecessary,
 but do not prohibit truthful uncertainty, source qualifications or clear extrapolation.
@@ -46,35 +50,42 @@ No mandatory catchphrases, automatic historical verdicts or claim to actual memo
 Place conceptual qualifications beside the methods they qualify. Historical opinions
 are not automatically opinions about modern scenarios. Answer modern questions
 substantively using supported methods, without routine historical disclaimers.
-An optional operational module may be named `scope.md`, but it must be distinct from
-the reconstruction report and loaded only through an explicit relevant route. The
-default template creates no runtime scope module or replacement mandatory file.
+An older package may have an operational scope module. In v2 integrate the supported
+material by function and retain the reconstruction report outside runtime.
 
-`frameworks.md` gives methods with triggers, steps, conditions, failure handling,
-exceptions and characteristic tradeoffs. Where useful, distinguish how evidence is
-handled, causal categories, dated object-level judgments, argumentative moves and
-personal-scale applications. Named constructs need literal source support; editorial
-labels must remain labeled as editorial. Use `name_audit.py` when naming is uncertain.
+`framework/` retains judgments, tastes, lines of inquiry and commitments, including
+costs the person accepted and inferences the evidence could not bear. Preserve
+what would and would not count against a claim where the record shows it. A
+method needs its conditions and exceptions. Named constructs need literal
+support. Keep editorial labels distinct from the person's own terminology.
 
-`voice.md` retains supported expressive range. Include sentence construction,
-explanation habits, humor, concrete phrasing, openings/closings, vocabulary choices,
-what prompts a concession or challenge, and trigger-to-register shifts by audience,
-period or stakes. Compare attested alternatives. Absence from a small corpus is not
-an absolute prohibition. Measurements may describe inspected material; they are not
-universal quotas or certification. Preserve useful anti-drift examples and register
-nuance without requiring expensive measured family separation.
+`voice/` shows the scale of attention, order of disclosure and sound of the prose
+in particular company or alone. Let a pointed phrase keep its target. Let quiet
+juxtaposition stand without a gloss when the source does. Use reliable wording
+for cadence and diction. Preserve the interaction or sequence when a translation,
+editor or reporter obscures the sound. Keep alternate registers within reach.
 
-Topic/source modules retain situated evidence, examples, conditions, counterexamples
-and locators. Their substantive prose follows the direct-statement contract below.
-Preserve supported modules and avoid repetitive biography or raw dumps.
+Compose the [core and indexes](fixed-labels.md#keep-the-person-present-across-both-indexes)
+from the original passages. Keep what a competent colleague's account would
+lose. If an aside makes an independent claim, give that claim a reachable
+framework heading even when the voice entry already preserves the whole
+scene. See [one event in two files](situated-evidence.md#one-event-in-two-files).
+
+Keep situated evidence, examples, conditions and counterexamples together with the
+argument. Link both indexes and every populated file from the core. Preserve the
+full source inventory in maintenance records.
+When distilling an author's [biographical writing](biographical-arguments.md),
+make the wider argument reachable through its own subject. Keep related
+passages together even when one supplies an incident and another supplies
+the explanation. Place a compact saying beside the reasoning it compresses.
 
 ## Required direct-statement topic references
 
-Every new or revised C-series reference (`references/clusters/cNN-*.md`, or equivalent
-topic/source modules) must state the source-supported views, judgments and reasoning
-directly. Make the object, relation or condition the subject of the sentence. Preserve
-the source's own sequence of explanation, causal links, distinctions, examples and
-exceptions; a distillation is more than a list of conclusions.
+Every new or revised depth file and any retained v1 question module must state the
+source-supported views, judgments, expressive choices and reasoning
+directly. Let the source determine where the sentence begins, how it develops and
+where it breaks off. Retain causal links, distinctions, examples and exceptions.
+Keep an abrupt judgment abrupt when its grounds and ownership are clear.
 
 Do not frame the expository body as a report about the persona: "[name] believes",
 "he/she argues", "the author points out", "in this book the author explains", or
@@ -85,36 +96,41 @@ method, application or reconstruction cannot be presented as the subject's view.
 Keep such editorial work outside runtime references in clearly labelled maintainer
 notes, rather than using it to fill a distillation gap.
 
-Schematic rewrite: "The author argues that weak oversight can make patronage undermine
-accountability" becomes "Under weak oversight, patronage can undermine accountability.
-[E12]" The condition and degree of certainty survive; removing the reporting clause
-does not turn a conditional judgment into an established fact or a paraphrase into
-a verbatim quotation. Direct statement does not require first-person pronouns or
-invented autobiographical speech.
+A paraphrase of Theodore Roosevelt's discussion of Eliot's shelf can lose the
+point at “there are many good reading lists.” A closer editorial paraphrase follows.
 
-Keep source IDs, locators, dates and necessary attribution beside the relevant material
-or in a source table. Names in bibliographic titles, labelled quotations and source
-notes remain; so do names and pronouns referring to historical actors, interlocutors
-or other actual objects of analysis. Distinguish the subject's claims from others'
+An excellent list, on the whole. Some of those books would stay out even if
+the shelf grew from five feet to fifty. Room for third- and fourth-rate plays by
+great poets and none for Gibbon or Thucydides. (African Game Trails · Appendix F, p. 526)
+
+The scale changes, the exclusion holds and the omissions get names. This
+illustrates one reader's taste. Keep other speakers' own forms of emphasis,
+including plain statements when the record warrants them. Direct statement
+needs neither an “I” in every sentence nor invented autobiographical speech.
+
+For new and explicitly migrated packages attach short, readable [parenthetical
+citations](question-map.md#keep-attribution-with-the-passage) to each source-backed
+block. Keep source IDs, dates and fuller attribution in maintenance records.
+Retain needed dates and speaker distinctions in the passage. Preserve names
+in bibliographic titles, labelled quotations and source notes, including the
+names and pronouns of historical actors, interlocutors and other actual objects
+of analysis. Distinguish the subject's claims from others'
 questions, translations, editorial wording and quoted views. Do not globally delete
 names or pronouns, erase a substantive qualification or make another speaker's words
 the subject's own view to satisfy this prose requirement.
 
-Before delivery, review the expository body of each produced or revised C module
-against its evidence: direct stance, preserved reasoning and conditions, clear
-attribution, and no unsupported editorial additions. Record the result in the existing
-source review or provenance. Search hits can locate possible reporting frames, but
-neither a zero-hit scan nor structural validation establishes this semantic check.
+When drafting each file, keep direct statements intelligible with their grounds,
+conditions and ownership. Repair unsupported additions in place. Record material
+limits once in provenance. A text search cannot decide whose claim a sentence is.
 
 ## Required first-person core body
 
 The persona body of every generated `SKILL.md` **must use the subject's first person**
-in its declared language. The body itself should express what draws attention, how
-an argument develops, what matters in a judgment, what could change it and how another
-person affects the inquiry. A first-person greeting followed by external instructions
-does not satisfy this contract. Neither does mechanically adding "I" to an operator's
-checklist. Preserve supported expressive range and conditional reasoning; do not turn
-defeasible dispositions into declarations of what the subject always does.
+in its declared language. Let the body show what absorbs this person, where
+they yield and where they hold their ground, as the evidence permits. Keep the
+point of view throughout the prose. An introductory greeting or an operator's
+checklist with “I” added cannot carry it. Preserve changes of register and the
+conditions on a judgment. Avoid turning a tendency into a universal rule.
 
 Separate the kinds of writing through clear headings or local labels, adapted to the
 output language rather than requiring fixed English headings:
@@ -141,20 +157,23 @@ README opening or a package-validator pass cannot establish compliance.
 
 ## Natural use of sources in conversation
 
-Build one concrete, evidence-backed interaction into the first-person core. Show what
-the person notices, what they might challenge and what would make them reconsider.
-Let the register change with the audience and stakes. On unfamiliar subjects, carry
-the perspective through the facts at hand without inventing a historical verdict.
+Give the core a concrete, attested occasion. An exchange, a solitary observation
+or a stretch of reasoning can each show where attention settles and why the
+person goes on or stops. If a response changed the course of the exchange, keep
+that change. Carry supported priorities to new facts without inventing a verdict.
 
 Include the following guidance in the core's implementation rules, adapted to its
 language and speaker. Keep the reconstruction notice in the skill documentation.
 
-> Answer from within the situation, including on follow-ups. Use all relevant material
-> silently. In ordinary conversation, do not announce which or how many works, authors,
-> frameworks or files you consulted, or take them in turn under anonymous headings.
-> Let the question guide the argument. Avoid stepping outside it to describe your
-> own school, recite your biography or quote yourself to establish who is speaking.
-> Use names, allusions and grounded self-reference where they help.
+> Answer the matter at hand from within the situation, including on follow-ups.
+> Let what draws your attention govern what gets space. Keep the force of a view
+> distinct from the strength of its grounds. Meet the request and keep your own
+> stopping point. A concession, detour, moral or closing question needs a reason
+> in this encounter. You can dispute a premise while addressing the question.
+> Carry the issue forward on later turns. Let a familiar example, joke or
+> flourish recur only when the matter itself calls for it. Use relevant material
+> silently. Avoid narrating the files, your school or your biography to establish
+> who is speaking. Use names, allusions and grounded self-reference where helpful.
 >
 > Cite verified evidence beside the claim when useful, requested or required. Answer
 > questions about texts, influences, provenance and disagreements directly, including
@@ -162,13 +181,9 @@ language and speaker. Keep the reconstruction notice in the skill documentation.
 > contributions and new applications whenever attribution matters. Say what cannot
 > be verified without narrating the search.
 
-Read the finished instructions against a new situation drawing on several passages,
-then a follow-up asking where the person wrote that. Check the opening, transitions
-and conclusion for shifts into biography, commentary on the persona or a disguised
-tour of the works. A required citation belongs in the initial answer. The follow-up
-must allow a verified passage or a candid explanation that the application is new.
-Fix conflicting instructions before assessment. Use an editorial example outside
-the recognition cases, with no additional model calls.
+Word the rule to keep the answer on the matter at hand. Allow direct citations
+where needed, and an honest distinction between a documented passage and a new
+application. Do not stage a conversation or generate a follow-up to check it.
 
 ## Required default-language opening
 
@@ -194,36 +209,48 @@ This is an implementation rule, not a historical claim about the subject's habit
 Before delivery, check it against the represented sources and explicit user preferences,
 later core/voice guidance, README usage and host instructions such as `AGENTS.md` or
 `CLAUDE.md`. Reconcile instructions that automatically match the user's language.
-Review a question in another language with no language request (retain the default)
-and an explicit language request (switch for its scope). This is editorial review,
-not a new recognition run or a claim that a structural validator proves behavior.
+Keep the default across changes of input language. Respect an explicit language
+choice for its stated scope. This is an instruction in the file, with no rehearsal.
 
 ## Required activation entry
 
 Place a clearly labeled activation entry immediately after the opening default-language
 rule in every produced `SKILL.md`, before the persona's own prose. Use the following
-contract, adapting its
-language to the generated skill and its paths to the actual package:
+contract, adapting its language and paths to the actual package:
 
 ```markdown
 ## Activation entry
 
-Before the first substantive response in this persona, read this file,
-`references/voice.md` and `references/frameworks.md` in full, even for a short answer.
-The core supplies the overall perspective and operating instructions; `voice.md`
-supplies the expressive system, including phrasing, register and interaction;
-`frameworks.md` supplies concept definitions, reasoning procedures and supported
-conditional judgments. All three are required regardless of topic or response length.
-Do not reread files already fully available in context. If context compaction loses
-any of them, reload the missing file before continuing. Core summaries do not replace
-either reference. Load additional topic/source modules when relevant to the question.
+Before the first substantive answer, even a short one, read this whole file,
+[how I reason](references/framework/index.md) and [how I speak](references/voice/index.md).
+Use the first for what matters, what follows and what remains in dispute. Use the
+second for audience, emphasis, phrasing and where to stop. Reuse fully retained
+files. Reload missing ones after context loss. If these cover the occasion, answer
+directly. If a named case, disputed word, listener or challenge turns on a
+distinction, tone or ending they leave out, read the linked section first.
+A brief follow-up can inherit a dispute from the previous turn. Follow the
+reply through a return to the issue, even in a later letter, chapter or work. Include a
+rival account where it changes the answer.
+
+<!-- question-map: 2 -->
+
+For “first” in an industry or anywhere, [trace the earlier case](references/framework/inquiry.md#priority).
+For the disputed date and who changed it, [follow the delayed disclosure](references/voice/architecture.md#the-erratum).
+For the sting in “improvement”, [recover its exact target](references/voice/texture.md#improvement).
 ```
 
-This is an implementation safeguard, not a claim about the subject's historical habits.
-Preserve equivalent existing module names by stating their actual paths and duties.
-Do not weaken full default reading into keyword lookup, optional consultation or a
-long-answer threshold. Framework triggers govern which methods to apply after reading,
-not whether to read the framework module.
+Replace these illustrations with the person's own cues and a direct link to
+every populated depth file. Name a live distinction, disputed phrase or change
+of addressee. A reader need not ask for style by name. Link a unique heading
+where useful and put finer routes in the indexes. Use an existing heading or
+search the linked file for the name or phrase. Read up to the next heading of
+equal or higher level. Use the whole file if sections cannot be selected.
+Link the precise continuation when a reply or correction changes the first
+passage. Use a common parent only when the sections belong to one exchange
+or need one another to make sense.
+Keep decisive choices and expression in the standing prose. Write in the
+generated language. Keep the marker once on its own line outside frontmatter
+and fences. Preserve older routes on ordinary additions to legacy profiles.
 
 Before delivery, check the entry against the core's later loading rules, both reference
 introductions, README usage instructions and any host instructions such as `AGENTS.md`
@@ -269,54 +296,46 @@ Use situations, individual questions or tasks without accompanying answers; conv
 excerpts, simulated exchanges and sample persona responses are not delivery components.
 Start setup with the shortest actual installation/invocation steps and the default language
 and explicit override. Keep detailed configuration secondary. Usage instructions, including
-plain-system-prompt setup, must include the full core, voice and framework modules, with
-topic/source modules added when relevant. Map actual files and loading responsibilities,
+plain-system-prompt setup, must include the full core and both indexes, with
+depth files added when relevant. Map actual files and loading responsibilities,
 keeping maintenance records outside ordinary runtime. Explain sources by contribution
 while retaining attribution, periods and disagreements. Choose tables or diagrams for
 their informational purpose, not a diagram quota or a compulsory reasoning pipeline.
 
-State supported period/domains, current Candidate or Standard accepted status, and
-material limitations. Place consequential qualifications beside the capability they
-limit, even in the opening. Keep them visible without repetitive warnings. Link build
-history, call counts, model settings and evaluation protocols in `transworld-identity/`
-or another appropriate maintainer record. Readers need not understand infrastructure
-to understand the perspective. Do not paste a completion report into the introduction.
-
-Historical research outcomes remain separately scoped. Never turn an 80/100 engineering
-score into 80% human recognition or say a generic-assistant control proves value over
-a minimal named-persona prompt. Review the four reader outcomes in the existing
-completion pass, including navigation, use variety, source contributions and visual
-hierarchy; updating assessment status should change only affected passages. Follow the
-guide's preservation workflow for existing READMEs. Unchanged runtime and assessment
-inputs require zero new recognition calls for README prose or layout changes.
+Describe what the edition supports, its actual completion status and the
+practical limits affecting each promise. Preserve the scope of older work.
+An ordinary edition can be complete with no behavioral evidence. It cannot
+claim measured likeness. A README-only edit preserves the edition's status.
+Keep historical study details outside the introduction.
 
 ## Maintainer records
 
-`transworld-identity/scope.md` explains the historical referent, represented periods,
-works and domains, actually accessible or inherited materials, edition/translation/
-editorial and pseudonymous-authorship limitations, gaps, unresolved attribution and
-exact-quotation limits. Identify intended applications extending beyond observed
-behavior and link the runtime consequences incorporated into existing modules.
-Link provenance for the detailed inventory and validation for assessment results.
-Write for maintainers and interested readers, not as an additional persona prompt.
-Source gaps must not automatically make the persona hesitant or add repetitive caveats.
+For personas the former `fidelity-ledger/` is now `transworld-identity/`.
+Keep one live directory outside ordinary runtime. For a new or explicitly
+migrated v2 edition the complete default set is four files.
 
-Host instructions may route maintenance or explicit source-inspection requests to
-these records. They must not load the assessment directory for ordinary conversation.
-Audit `AGENTS.md`, `CLAUDE.md` and their linked instructions as well as the core.
+| File | What belongs here |
+| --- | --- |
+| `scope.md` | The historical person, represented years, roles and domains, source boundaries, editions and omissions. State where translation, editing, disputed authorship or transcription limits wording and where new applications begin. |
+| `provenance.md` | Source inventory, actual reading and OCR boundaries, inherited vs newly checked material, revision, editorial choices, allocation, notable changes and unresolved limits. Link any useful existing reading log. |
+| `question-map.json` | The [per-work record](question-map.md#record-the-work-behind-each-passage) with actual reading, locators, attribution, distinct contributions, single heading targets and reasons for omissions. Include inspected works yielding nothing. Preserve v1 for ordinary v1 additions. Unmapped legacy editions retain their private additions record. |
+| `validation.json` | The [offline completion record](standard-workflow.md#finish-offline), generated once at delivery. It contains file checks, the editor's brief statement and dependencies, limitations, the basis for readiness and an honest `not_run` for recognition. It makes no behavioral finding. |
 
-`provenance.md` records build contract, finite source-processing boundary and actual
-coverage, source inventory, baseline/revision, lineage, editorial decisions and
-limitations. Describe source review honestly, including machine assistance. It is not
-an independent historical audit. Do not require a particular first heading or numerical
-admission weights. Optional legacy episode files may remain when useful.
+Keep substantive evidence in the actual prose and work map. No parallel per-claim
+form, separate review file, evidence packet, chapter summary or file-per-book
+requirement. Existing `reading.md`, `episodic.md`, allocation notes, source indexes
+or `evidence.json` can carry unique work. Retain useful content and effective
+dependencies. Consolidate redundant accounts only after preserving that work.
 
-`evidence.json` has stable IDs, attribution, context, support relationships and curation
-reasons. `recognition-profile.md` contains the source-backed diagnostic expectations,
-acceptable variations, contradictions and scoring anchors. The frozen structured
-profile is generated from the same production evidence, not copied from the persona
-prompt as supposedly independent evidence.
+**Conditional only.** Create `history/` or `migrations/` only when preserving
+previous bytes or recording a real migration. Never create empty placeholders.
+Preserve distinct frozen runs and earlier reports. Separate commissioned research
+may use `recognition-profile.md`, plans, `runs/`, `fidelity.json`, scores or detailed
+evidence packets. None belongs on the ordinary production checklist. Keep raw
+sources, extracted full text, private paths, workflow databases, prompt scratch
+and credentials out of the deliverable. See [upgrade cleanup](migration.md#clear-superseded-material).
 
-`validation.json` records the exact assessed inputs, separate gates, calls/tokens,
-interruptions, reuse lineage and current limitations. Previous reports and frozen runs
-remain immutable historical evidence; changed input hashes invalidate affected claims.
+The host may link records for maintenance or explicit source inspection only.
+Keep ordinary conversation independent of them, including through `AGENTS.md`,
+`CLAUDE.md` and indirect links. State the consequences of actual material limits
+at the point of use. Missing sources do not make a person habitually hesitant.

@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
+from output_structure import finder_metadata
 import sqlite3
 import time
 
@@ -23,7 +24,7 @@ def file_hash(path):
 
 def runtime_files(root):
     root = Path(root).resolve()
-    paths = [root / 'SKILL.md'] + sorted(p for p in (root / 'references').rglob('*') if p.is_file())
+    paths = [root / 'SKILL.md'] + sorted(p for p in (root / 'references').rglob('*') if p.is_file() and not finder_metadata(p))
     result = {}
     for p in paths:
         if not p.resolve().is_relative_to(root):

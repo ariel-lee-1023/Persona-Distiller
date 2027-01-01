@@ -47,6 +47,36 @@ class ClusterBudgetTests(unittest.TestCase):
         self.assertTrue(floored)
         self.assertFalse(recut)
 
+    def test_router_estimate_uses_two_distinct_topics_even_when_the_largest_is_last(self):
+        # With two siblings, the fixed terms total 710. Each move adds 90.
+        spec = {"words_firsthand": 100, "clusters": [
+            {"cluster_id": "A", "apparatus": 12, "moves": 4},
+            {"cluster_id": "B"},
+            {"cluster_id": "C", "apparatus": 12, "moves": 12},
+        ]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "topics.json"
+            path.write_text(json.dumps(spec))
+            result = self.cli(path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("C (2870) + A (2150) = 5020", result.stdout)
+        self.assertIn("Formula-only", result.stdout)
+
+    def test_router_needs_distinct_ids_but_allows_equal_costs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "topics.json"
+            for ids in (["A", "A"], ["A", ""], ["A", "B"]):
+                with self.subTest(ids=ids):
+                    path.write_text(json.dumps({"words_firsthand": 100, "clusters": [
+                        {"cluster_id": name} for name in ids]}))
+                    result = self.cli(path)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    if ids == ["A", "B"]:
+                        self.assertIn("A (1800) + B (1800) = 3600", result.stdout)
+                    else:
+                        self.assertNotIn("= 3600", result.stdout)
+                        self.assertIn("distinct cluster IDs", result.stdout)
+
     def test_legacy_ceiling_rejected_before_mutating_coefficients(self):
         before = cb.coefficient_set()
         with tempfile.TemporaryDirectory() as tmp:

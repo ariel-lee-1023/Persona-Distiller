@@ -1,6 +1,7 @@
 # Register evidence with sparse counts
 
-Scheduling follows [standard-workflow.md](standard-workflow.md). Preserve these content and
+**Commissioned research only.** In [ordinary work](standard-workflow.md), use
+attested variation directly. For a research study, preserve these content and
 admission rules; reuse applicable evidence on upgrades. Missing evidence leaves new candidates
 pending outside the operative core, not assigned invented metrics. Inconclusive findings do not
 authorize another corpus-wide pass, threshold changes or unbudgeted evaluation.

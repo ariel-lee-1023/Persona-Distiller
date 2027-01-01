@@ -2,14 +2,13 @@
 
 The numerical admission rules and formula diagnostics here are optional research guidance.
 Source-based allocation applies to all builds; it does not require these diagnostics.
-Standard production uses [situated-evidence.md](situated-evidence.md) and the bounded
-[recognition protocol](recognition-protocol.md); it does not need transfer or register
-certification metrics to retain source-supported conditional guidance. Missing research
-metrics remain unknown. Do not commission evaluation to fill numerical quotas.
+Standard production uses [situated evidence](situated-evidence.md) and the
+[source allocation](#source-based-module-allocation) below. Skip all performance
+metrics, scoring and recognition during ordinary distillation.
 
 
 
-Run `scripts/score_elements.py candidates.json --out scores.json` before assembly.
+For commissioned numerical research, run `scripts/score_elements.py candidates.json --out scores.json` before assembly.
 The scorer is the single definition of numerical admission and precedence. It
 uses evidence appropriate to each element class and ranks eligible elements
 within that class. There is no universal composite or 0.55 deletion threshold.
@@ -71,28 +70,28 @@ unresolved evidence weakens the instruction. Ranking cannot settle contradiction
 Scores across classes do not measure the same thing and must not be compared as
 one universal scalar. `retain` means eligible for the package, not automatically
 placed in the core. Assemble according to the source-based allocations below, preserving
-execution order, conditions and temporal distinctions. Keep the core's sound orientation concise
-and place detailed expressive guidance in `voice.md`; no fixed percentage decides that boundary.
+execution order, conditions and temporal distinctions. Keep the core's sound orientation concise.
+Place conditional expression guidance in the voice index and evidence-supported detail
+under the appropriate voice headings.
 A thin corpus calls for a scope review within the authorized reading boundary, never threshold
 exceptions, automatic research expansion or padding.
 
 ## Core and standing-file responsibilities
 
-Allocate the generated `SKILL.md`, `frameworks.md` and `voice.md` from the source-supported
-content each must carry. None has a fixed or corpus-tier numeric ceiling. Apply the same
-[source-based allocation method](#source-based-module-allocation) as topic/source modules,
-with these different responsibilities:
+Apply [source-based allocation](#source-based-module-allocation) to the three
+standing files and each populated [fixed-label](fixed-labels.md) depth file.
+None has a fixed or corpus-tier numeric ceiling.
 
 | file | material that earns space |
 | --- | --- |
 | `SKILL.md` | activation/loading and language rules, question-reading procedures, characteristic priorities and costly commitments, necessary conditions, and routing that keeps these usable |
-| `frameworks.md` | concept definitions, causal relationships, executable procedures, conditional judgments, competing cases and limits needed to reason with them |
-| `voice.md` | supported explanatory and interactional habits, audience/register differences, expressive range, contrasts and conditions needed to preserve those differences |
+| `references/framework/index.md` | concise synthesis of the distinctions, explanations, ways of testing claims and conditional judgments needed across situations |
+| `references/voice/index.md` | concise synthesis of expressive choices, interaction and changes with audience, register and stakes |
 
-Remove duplicated explanation and give each substantial treatment a clear home. Keep essential
-reasoning, commitment conditions and loading duties available where they operate. Moving detail
-between files is an editorial decision about function and retrieval, not a mandatory response to
-exceeding a number. Full voice/frameworks remain part of the default loading contract.
+Read all three in full. Keep each index useful on its own and link to the
+populated depth files in its folder. Give each substantial treatment one home
+under the relevant heading. Keep complete reasoning, counterexamples, changes
+over time and limits together. Leave unsupported depth files absent.
 
 ### Optional core diagnostic
 
@@ -122,11 +121,18 @@ and `over_ceiling*` fields may remain in old records; do not write them as curre
 
 ## Source-based module allocation
 
-For standard builds, research builds and upgrades, size the core, both standing files and
-each topic/source module from the material actually read: independent arguments, procedures,
-expressive distinctions, necessary cases, conditions, counterexamples and temporal scope.
+For standard builds, research builds and upgrades, size the core, both standing indexes and
+each applicable depth file from the material actually read. Allow for arguments, procedures,
+cases, conditions, counterexamples and changes over time. Give a revealing preference,
+misstep, turn of phrase or digression room even when it adds no new inference. Cut generic
+advice and repeated explanation before cutting the detail that gives a judgment its force.
 There is no universal numeric ceiling for these runtime files. Source length alone does not determine
 the allocation, and an existing draft's length does not justify its own allowance.
+
+For [biographical sources](biographical-arguments.md), allocate space by distinct
+questions, explanations, comparisons and supported methods. A life can sustain
+several of these. A single explanation can run through many lives. Preserve the
+argument even if the named verdict is already on file or the example appears once.
 
 Record the allocation in existing provenance or a linked maintainer record under
 `transworld-identity/`: the source locators and reading boundary, substantive units and their
@@ -135,6 +141,23 @@ and counting method explicitly; keep body text separate from headings and source
 Reserve unread candidate material separately and activate it only after reading confirms a
 necessary addition. A chapter/title map is navigation, not evidence of full coverage.
 
+Build the range from the material before revising the file. Use existing passages
+as a guide. Count what takes space, such as a rival explanation or a change from
+an individual choice to an institutional outcome. No separate sample writing.
+
+Give each argument one main passage. Budget later appearances for what they
+add, such as a qualification, competing voice, changed judgment or necessary
+contrast. A second case may need only a locator, or both cases may need to be
+reconstructed for the contrast to work. Sum the main passages and additions
+once. Account for navigation and any repetition needed for independent use
+separately. On an upgrade, reopen the affected units even when the new source
+fits an existing heading.
+
+In the same record, map each retained unit to a heading or paragraph and
+identify what survived a merger. Check that the intended question reaches the
+passage with its reasoning intact. Record a reason for exclusions. A missing
+argument takes priority over excess detail elsewhere, even in an oversized file.
+
 Compare each rendered file using the same counting method. Remove repeated explanations,
 preserve distinct causal mechanisms and qualifying conditions, and record justified deviations.
 A lower planning bound is not a padding quota; a longer necessary argument calls for a documented
@@ -142,21 +165,35 @@ allocation revision, not deletion to fit a generic limit. A total inside the ran
 that every required unit is present. Report allocation completion and prose implementation
 separately. Record token estimates for actual loading costs separately from editorial length.
 
-The following topic-module formula is an **optional diagnostic estimate**, retained for comparison with
-historical runs. Its bounded input counts and single-corpus calibration cannot determine the
-final allocation. Neither its floor, saturation nor a `RECUT` flag establishes that evidence
-must be dropped or a module split; inspect the actual source and routing needs first.
+### Review points for rendered files
 
-### What actually drives a module's size
+`validate_package.py` uses the default `token_count.py` heuristic on each whole
+file. Review the core above 5,000 estimated tokens and each standing index
+above 6,000. Ordinary depth files use 5,000. Where the
+inference warrants it, put `<!-- review: complex -->` (8,000) or
+`<!-- review: long -->` (10,000) on its own line in the depth file.
+Review headings and routes within the fixed set of files. Preserve
+indispensable contrasts, reasoning and exceptions. These notices affect
+neither warnings nor acceptance, including under `--strict`. No minimum
+length applies. Record the reason for a longer treatment in provenance.
 
-Not the cluster's word count. Measured across a ten-module register package, module length correlated
+### Historical input-cluster diagnostics
+
+The following formula and the RECUT and SPLIT_IN_MODULE examples describe
+earlier cluster-based packages. They remain optional research comparisons.
+Input clusters track evidence. These estimates never create runtime files,
+determine label assignments or measure the cost of a fixed-label route.
+
+#### Historical calibration sample
+
+Measured across a ten-module register package, module length correlated
 +0.82 with retained evidence fragments and +0.70 with the cluster's own named constructs, but only
 **+0.30 with cluster word count** — and while cluster sizes spanned 9.0×, the modules serving them
 spanned 1.37×. A module carries *constructs and moves*, not proportional coverage of the source, so a
 short dense cluster needs nearly as much room as a long discursive one. Corpus mass belongs in the
 formula as a damped corrective, never as the driver.
 
-### The formula, per cluster
+#### The formula, per cluster
 
 ```
 supply_c = 600                                    # fixed frame: header block, orientation, sound
@@ -195,7 +232,7 @@ Use `scripts/cluster_budget.py` to reproduce this optional estimate and its diag
 It does not set or validate the source-based allocation. Legacy coefficient files containing
 `CEILING` are rejected; remove that key rather than replacing it with a larger fixed limit.
 
-### Low supply and count saturation are review signals
+#### Low supply and count saturation in historical runs
 
 `FLOOR` means the formula's supply is below 1,800. Review whether this material needs a separate
 module or belongs with a related topic. Do not pad to the estimate, and do not remove a useful
@@ -218,21 +255,27 @@ The script's `verdict` is a historical diagnostic field name, not a content acce
 
 ### Report the runtime load, not the package size
 
-Measure the rendered core, full voice/frameworks and the topic modules that can load together
-using the declared token counter. For a router that loads at most two topic modules, report the
-standing files plus the largest two distinct modules (or the sole module if there is only one).
-A different routing contract needs its own load scenario. The directory total and the script's
-formula-only estimate are not an actual context measurement or host limit.
+Use one declared counter for the rendered core, both complete standing indexes
+and the populated depth files actually consulted together. Report the standing
+cost separately from routes that add depth. Use actual file routes for cost estimates.
+Do not stage requests or write samples. For a legacy or version 1 package measure its own
+loading contract. Keep directory totals and cluster diagnostics separate.
+
+Count each file once per route, including navigation and required supporting material. When the
+host actually reads selected spans, identify those spans and compare their
+combined cost with the whole-file scenario. A heading link alone gives no
+savings. Label modeled loads as estimates. Recount with one counter and settings
+before comparing builds or tools, especially for Chinese text.
 
 Record the load scenario and counter in `transworld-identity/provenance.md`. Keep real host/context
 limits explicit and separate from editorial allocation; resolve an observed loading conflict by
 revisiting routing or structure while preserving source-supported reasoning.
 
-## Optional standing-file diagnostics
+## Optional historical standing-file diagnostics
 
-These historical formulas are comparison aids, not allocations or acceptance tests.
-Use the same source-based method for `frameworks.md` and `voice.md` as for the core. Their
-necessary distinctions and examples determine their lengths; the counters below do not.
+These formulas describe the former single-file layout. Keep their historical
+filenames and measurements in old records. Never apply their counts to the
+two standing indexes or treat them as acceptance tests.
 
 **`frameworks.md`.** The driver is populated layers and entries, not corpus mass:
 
@@ -306,7 +349,7 @@ and §3:
 This is the only feedback path the skill has: the tools cannot learn from a package that did not
 write down what they told it.
 
-## Gate before assembly
+## Commissioned research only
 
 Scoring does not flow straight into Stage 4. Before assembly, run the **projection gate** and **cost
 gate** in `fidelity-tests.md`; a failing projection score means you re-curate (down-weight over-fit
@@ -316,7 +359,7 @@ you re-include or elevate the missing divergence. Record both outcomes in the pe
 both gates gets assembled.
 
 
-## Audit log
+## Research audit log
 
 `scores.json` is emitted by `scripts/score_elements.py`: version, input hash, scorer,
 class priority, retained IDs and one decision per candidate with eligibility,

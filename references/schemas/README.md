@@ -19,15 +19,22 @@ schema is authoritative.
 
 ## Standard production contracts
 
-- [evidence.schema.json](evidence.schema.json): situated evidence, stable IDs and curation decisions.
-- [recognition-plan.schema.json](recognition-plan.schema.json): finite build contract, cases, profile, evidence and model limits.
-- [recognition-judge.schema.json](recognition-judge.schema.json): anonymous pair scores, citations and comparisons.
-- [validation.schema.json](validation.schema.json): current hashes, separate gates, budget, lineage and supported claims.
+- [Reading map](../question-map.md) version 2 for new and explicitly migrated packages.
+  `scripts/question_map.py` checks the private reading record against actual headings
+  and citations. `scripts/fixed_profile.py` checks the [allowed files](../fixed-labels.md)
+  and routes. Report inspected works, contributors and depth files separately.
+- [Current edition](validation.schema.json) records the existing support and package
+  result. See [the four ordinary files](../output-template.md#maintainer-records).
+  The editor's single source note is embedded and bound to current file hashes.
+  No separate evidence packet or comparison is needed.
 
-The runner additionally checks cross-record references, exact answer passages, case
-coverage, frozen hashes and deterministic acceptance. Schema validity alone cannot
-establish source truth, isolation or human recognition. Standard production does not
-require the older research-only admission and certification artifacts below.
+## Archived or expressly commissioned comparisons only
+
+- [Detailed evidence](evidence.schema.json) describes the original situated records.
+- [Comparison plan](recognition-plan.schema.json) and [judge record](recognition-judge.schema.json)
+  belong to the [commissioned protocol](../commissioned-comparison.md).
+  The historical three-result verdict applies to an explicit run only.
+  No schema establishes truth of a source or the likeness of a persona.
 
 ## Index
 
@@ -87,18 +94,11 @@ Beyond field types, a few of the skill's hard rules are expressed structurally:
 - `scores.json` requires the scorer version, input hash, class order, decisions and retained IDs.
   Budget and tokenizer records are optional companion fields in this schema; record them in the
   fidelity ledger whenever allocating runtime space.
-- Each `cluster_budgets` entry carries a **`verdict`** — `OK | FLOOR | RECUT | SPLIT_IN_MODULE` —
-  rather than the bare `recut_flagged` boolean of 2.x, which could only say that a cluster was
-  overloaded and not what to do about it. The distinction matters in one direction only: an
-  overloaded cluster spanning two topic domains was mis-segmented and goes back to Stage 1, while an
-  overloaded cluster in one domain carried in two registers must *not* be re-cut, because that
-  separates a subject from itself. `recut_flagged` is retained, deprecated, so 2.x logs still
-  validate.
-- `scores.json` also carries **`cluster_budgets`** — one entry per cluster *considered* for a
-  `clusters/*.md` module, including any the 1,800 floor rejected. Recording the rejections is the
-  point: it turns "this cluster did not earn a module" into an auditable decision rather than an
-  omission. Each entry keeps its input counts and an optional realised size, which is the only data
-  a future recalibration of the formula's coefficients has to work from.
+- Optional `cluster_budgets` entries retain historical input counts, any realized
+  size and the diagnostic `verdict` (`OK`, `FLOOR`, `RECUT` or `SPLIT_IN_MODULE`).
+  Keep `recut_flagged` for compatibility. None requires a split or rejects a
+  short module. Use the [source allocation](../scoring.md#source-based-module-allocation)
+  and the questions readers ask to plan runtime files.
 - `fidelity.json` requires **`content_hash`** and **`stale`**. Curation is a loop, and a result whose
   package has changed underneath it is stale whether or not anyone marked it — the hash makes that
   mechanically checkable rather than a matter of memory.
@@ -145,11 +145,12 @@ historical; use [scoring.md](../scoring.md). `fidelity.json` requires the four b
 in [behavioral-evaluation.md](../behavioral-evaluation.md). `registers.json` requires stability
 evidence and permits `INSUFFICIENT_EVIDENCE`; undefined ratios are null, never Infinity.
 
-New recognition plans and validation writes carry `structure_revision: 2`. Recognition
-cases require explicit `references`. Standard production includes the complete voice
-and framework modules in every case, plus relevant topic modules. The schema and runner
-still permit `[]` for core-only diagnostics or historical replay; that capability does
-not satisfy the standard authoring contract. The runner does not infer required modules
-from the activation entry or route declarations. The optional `assessment_scope` selects
+New validation writes carry `structure_revision: 2`. For commissioned work only,
+the same applies to a new comparison plan. Recognition
+cases require explicit `references`. Map version 2 is separate. In that profile
+each case must list both standing indexes. The suite must include depth material
+from each side that has it. The runner enforces those conditions when freezing.
+The general schema still accommodates legacy inputs. No case can infer its
+references from the activation entry or route declarations. The optional `assessment_scope` selects
 the canonical reconstruction report for frozen, separately hashed judge evidence. Legacy plans are inspected through explicit replay
 or migrated with passage review; missing metadata is never silently upgraded.

@@ -3,20 +3,23 @@
 Read this before running Stage 1 the first time. It covers how to get clean text out of mixed
 formats, how to cut the corpus into clusters, and the internal artifacts the later stages depend on.
 
-Start with [standard-workflow.md](standard-workflow.md). Standard is the default; record scope,
-affected modules, reusable evidence and the persistent call budget before work. Upgrades revisit
-only affected content. Preserve unaffected modules and recover source text only for actual gaps.
-Formatting-only changes need no new model evaluation.
+Start with [ordinary distillation](standard-workflow.md). Use these mechanics only
+for source recovery and organization as needed. Record scope and actual coverage
+in the [existing records](output-template.md#maintainer-records). Preserve reading
+positions. Do not prepare comparison data, budgets or study artifacts.
 
-Research mode follows [release-evidence.md](release-evidence.md): split grouped metadata before
-semantic extraction, keep final targets hidden and construct from train only. Standard mode does
-not automatically create or replenish independent qualification sets. Preserve existing reservations.
+Only [commissioned research](research-mode.md) uses the split and qualification
+procedure in [release evidence](release-evidence.md).
 
 ## Working directories
 
-**Create the work directory before anything else.** Default to `persona_work/` under the current
-working directory; use a host-provided scratch or temp location instead when one exists. Every
-later stage reads and writes here, so resolve the path once and reuse it.
+Use scratch outside the deliverable only for the materials the task needs.
+Preserve existing source files and unique reading work. Do not commit raw text.
+
+### Optional research workspace
+
+The following inventory and the research handoff apply only to a separately
+commissioned study. None of these files is a prerequisite for ordinary work.
 
 ```
 <work-dir>/                # default: ./persona_work/
@@ -31,11 +34,8 @@ later stage reads and writes here, so resolve the path once and reuse it.
 └── fidelity.json          # research results when commissioned; failed/partial records retained
 ```
 
-Keep these artifacts for the whole run — do not clean up between stages. Three things depend on it:
-bounded repairs reuse `extractions.json` and the previous `scores.json`; the hard deletion rule is only defensible
-because `scores.json` logs every keep/cut with its reason; and the honesty split relocates all
-caveats into the coverage report and `transworld-identity/provenance.md`, which are built from
-`coverage_map.json` and `fidelity.json`.
+Keep the materials needed by that study through its contracted stages. Store
+assessment results separately from ordinary distillation and its source note.
 
 The supported current persona directory and its completion report are delivered to the user, at the persona-out location resolved
 at the start of the run. The work dir is your scratchpad and stays behind.
@@ -111,6 +111,13 @@ The reason clusters matter: the projectibility probe requires a regularity to ap
 independent clusters**. If everything is one blob, nothing can be corroborated, and you will
 over-trust one-off remarks. Err toward more clusters, but keep each large enough to be meaningful
 (a two-sentence "cluster" corroborates nothing).
+
+These are **input** clusters for evidence analysis. Assemble the runtime
+using [fixed labels](fixed-labels.md). A cluster may support several labels
+and one heading may combine several sources. Keep enough surrounding text
+to follow an argument through its return to the scene, even across a cut.
+Questions guide lookup. Keep runtime filenames independent of questions and input clusters.
+Reorganizing files changes neither source identity nor independent support.
 
 ### The one boundary that is never allowed: the acquisition batch
 
@@ -209,14 +216,15 @@ Use it to:
   reduced-scope core up front.
 - **Inform scope and allocation** — `total_tokens`, `n_clusters`, `firsthand_ratio` and periods in
   `temporal_spread` describe the evidence base. They do not assign numeric ceilings. Size the core,
-  frameworks, voice and topic modules from the content actually read, using
+  both standing indexes and any populated depth files from the content actually read, using
   [source-based allocation](scoring.md#source-based-module-allocation).
 - **Inform optional module diagnostics** — `n_registers` enters the historical Stage 4 estimate;
-  it is written by Pass A0, not guessed here. The estimate does not cap prose. Determine actual
-  topic-module length through [source-based allocation](scoring.md#source-based-module-allocation).
+  it is written by Pass A0, not guessed here. Keep the cluster estimate separate from
+  [rendered file sizes and route costs](scoring.md#source-based-module-allocation).
 
 ## Handoff to Stage 2
 
+Standard work follows [situated evidence](situated-evidence.md). In commissioned research,
 Stage 2 reads `clusters/` + `coverage_map.json`, runs **Pass A0 register discovery first** (writing
 `registers.json` and `n_registers`), and writes `extractions.json`. Every candidate element carries:
 a class-prefixed `id`, its `type` (expression / modulation / projectible regularity / cost-refusal /

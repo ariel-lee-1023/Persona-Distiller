@@ -319,11 +319,13 @@ class RunnerTests(unittest.TestCase):
         frozen = self.run / 'frozen.json'; frozen.write_text(frozen.read_text() + ' ')
         with self.assertRaisesRegex(ValueError, 'frozen'): self.execute()
 
-    def test_structure_and_no_evaluation_remains_candidate_without_human_requirement(self):
+    def test_explicit_incomplete_study_does_not_block_ordinary_delivery(self):
         result = self.completion()
         self.assertEqual(result['gates']['package'], 'passed', result)
         self.assertEqual(result['gates']['source'], 'passed', result)
         self.assertEqual(result['delivery_status'], 'candidate')
+        self.assertEqual(result['delivery_basis'], 'commissioned_recognition')
+        self.assertEqual(result['source_grounded_status'], 'standard_accepted')
         self.assertEqual(self.wf.status()['consumed'], 0)
 
 

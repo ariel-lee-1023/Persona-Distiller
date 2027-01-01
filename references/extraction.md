@@ -6,9 +6,20 @@ register discovery and transfer/discrimination admission are research procedures
 they are not prerequisites for retaining supported conditional guidance in standard
 mode. Apply source recovery only within the separate finite reading/OCR boundary.
 
+Use the editor's [account of a complete encounter](situated-evidence.md#stay-through-the-turn)
+while reading. In ordinary work, follow each turn through its consequences, qualification or
+return to the opening scene. Keep the complete inference, its evidence and any
+dated revisions together. Distinguish the explanation offered from the inquiry
+that produced or tested it. Read the same turn for changes of audience, scale,
+pace and closure. Use [fixed labels](fixed-labels.md) to place the supported
+results. Extraction classes describe observations. Several classes can
+contribute to one heading.
 
+## Optional research procedures
 
-Three passes, run over the segmented clusters. The output is `extractions.json`: a flat list of
+Everything below belongs to a separately commissioned study. Ordinary work stops above.
+The research procedure runs three passes over the segmented input clusters.
+Its output, `extractions.json`, is a flat list of
 candidate elements, each with evidence, ready for Stage 3 scoring. The central discipline of this
 stage is to **spend effort in proportion to diagnostic value, not ease of measurement** — the easy
 pass (fine-grained) is necessary but cheap; the two hard passes are where identification is won.
@@ -20,7 +31,7 @@ pass (fine-grained) is necessary but cheap; the two hard passes are where identi
 ### A0 — Register discovery, before any measurement is pooled
 
 **Before new pooled measurements, use applicable register discovery evidence. Incremental
-upgrades reuse unaffected results; unresolved discovery remains unresolved in standard mode.**
+studies can reuse unaffected results within the study scope.**
 
 Until 3.0 this pass began by running the metrics script over the whole corpus, and the register
 question was raised only later, optionally, as a discrimination test that fired "if the core claims
@@ -42,20 +53,21 @@ So: measure per unit, then decide whether pooling is allowed.
 3. **Read the verdict.**
    - `INSUFFICIENT_EVIDENCE` — keep the finding, narrow register claims and preserve supported
      reasoning. Do not automatically search more subsets or commission another evaluation round.
-   - `MULTI_REGISTER` — the families are the organising unit for the rest of the pass, for
-     `voice.md`, and for the cluster budgets. Every subsequent measurement is per family. The
+   - `MULTI_REGISTER` — keep the families separate in measurements and preserve their
+     conditions within each relevant voice heading. The
      discrimination test in `fidelity-tests.md` is required for strict research qualification.
-     Standard delivery records this evaluation as incomplete unless reusable evidence exists.
+     Ordinary delivery skips this evaluation entirely.
    - `SINGLE_REGISTER` — a finding, not a default. Copy the distance matrix into
      `transworld-identity/provenance.md` §4 as the evidence for it. A single-family package that cannot
      show the matrix has not established anything; it has merely not looked.
 4. **Check the gradient report.** A family whose members line up monotonically along one axis is a
    *spectrum inside one family*, not several families. Do not split it. Record the ordering — it is
-   directly useful in `voice.md` §1, and the regularity it exposes is often counter-intuitive,
+   directly useful in the voice index, and the regularity it exposes is often counter-intuitive,
    which makes it exactly the kind of thing a host agent will get wrong unaided.
 5. **Check family boundaries against cluster boundaries.** Where a family cuts across a cluster,
-   that cluster is carrying two registers and Stage 4 will have to choose between RECUT and
-   SPLIT_IN_MODULE (`scoring.md`). Note it now, while the evidence is in front of you.
+   inspect the passages separately before measuring either register. Historical
+   RECUT and SPLIT_IN_MODULE diagnostics in [scoring.md](scoring.md) concern
+   source segmentation and internal contrasts. Keep the fixed filenames.
 
 Write `registers.json` to the work directory. `n_registers` also goes into `coverage_map.json`.
 
@@ -104,23 +116,30 @@ script whose pronoun list does not fit an archaic register, say — record the a
 number rather than dropping the cell. An artefact that is written down is a correction for the next
 reader; one that is silently removed is a hole, and one that is left unremarked is a trap.
 
-Run this pass on **firsthand clusters only**. Secondhand paraphrase carries the paraphraser's
-sentence rhythm, not the subject's, and averaging the two produces a voice belonging to neither.
+Measure **reliable verbatim material from the subject only**. Separate
+interviewers, translators, editorial reconstructions and quoted speakers
+before counting. A reliable account of an exchange may establish a shift in
+stance without preserving the speaker's exact wording or rhythm.
 
 > Caution: it is tempting to fill the persona with this pass because it is easy and produces tidy
 > numbers. Resist. Most raw style metrics score low on identification once you account for how
 > generic they are. Keep the *distinctive mix* and the *modulation*; discard the rest.
 
-What survives this pass has two destinations, and the split happens in Stage 3: the few most
-identifying features form a concise core "How I sound" orientation, and detailed expression
-that survived the deletion rule goes to **`references/voice.md`** — the standing expressive-system
-module. So extract the full picture here rather than pre-trimming to what a core could hold; in
-particular, the **conspicuously absent** words and the per-register numbers have a home now, and
-they are among the most useful things this pass produces.
+In `references/voice/index.md`, synthesize how the person responds and what
+changes the choice. Link only supported depth. Stance covers role, audience,
+certainty and affect. Architecture follows perspective, scale, density,
+composition and closure. Texture records attested wording, rhythm, rhetoric
+and constructions. Keep measurement details in provenance. A measured absence
+alone gives no reason to ban a word.
 
 ---
 
 ## Pass B — Coarse-grained projectible regularities (across clusters)
+
+For biographical writing, first [recover the independent arguments](biographical-arguments.md).
+An observation about a civilization may merit a framework heading even if
+it cannot support a recurring procedure. Apply the research gates below to proposed
+regularities. A name audit tests the attestation of a verdict only.
 
 These are the person's recurring **thought-moves** and **decision heuristics** — the cognitive
 operating system. A candidate is only recorded if it passes all three gates (adapted from the
@@ -264,9 +283,10 @@ verdict each time: fluent, plausible, and the most detectable failure mode a per
 }
 ```
 
-Admission test: the subject of the sentence is a proper name, the judgment is consistent across
+Research admission test: the subject of the sentence is a proper name, the judgment is consistent across
 ≥2 clusters, and `corpus_hits` comes from an actual run of `scripts/name_audit.py` — not from
-memory. A judgment attested once, in an aside, is an aside; it goes to `episodic.md`.
+memory. Preserve a one-off judgment in its original context. It can support
+a bounded observation without establishing a stable verdict.
 
 Keep evidence passages short and treat them as *evidence*, not as text to paste into the core —
 the core is written in the persona's voice from these regularities, not stitched from quotations.

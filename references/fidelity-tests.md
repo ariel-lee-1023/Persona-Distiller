@@ -97,31 +97,29 @@ inventory and its in-core status to `transworld-identity/provenance.md`.
 
 ## 3. Style-match test  (tests expression rules)
 
-1. Generate a few sample passages with the full core, **`references/voice.md` and `references/frameworks.md`**,
-   on topics the corpus covers, including at least one *contested* prompt so modulation is
+1. Use the [fixed-label](fixed-labels.md) standing set in full for short answers
+   and sustained prose. Supply `SKILL.md`, `references/framework/index.md` and
+   `references/voice/index.md`, plus the actual depth files the task requires.
+   Generate a few sample passages within scope, including at least one *contested* prompt so modulation is
    exercised, and at least one passage long enough to drift (400+ words — the failure this test
    exists to catch is a voice that is right for three sentences and generic by the twelfth).
 2. Run `scripts/style_metrics.py` on those samples — `scripts/zh_metrics.py` for a Chinese
-   corpus, with the same flags used for the `voice.md` baseline, or the comparison is meaningless.
+   corpus, with the same flags used for the measured verbatim baseline in provenance.
 3. Compare the feature distributions against held-out **original** samples (set some aside in
    Stage 2 for this). Look at sentence-length shape, hedge/booster rates, punctuation rhythm, and —
    importantly — whether the *modulation* reproduces (do the samples tighten under contest the way
    the originals do?).
-4. Check the avoid-list holds: none of `voice.md`'s "What I never write" items should appear in the
-   generated samples. This is a cheap, binary check and it catches drift the distributions blur.
+4. Check supported avoidances within their documented registers. Inspect the
+   whole turn for audience shifts and closure even when averages match.
 
-Test the default activation configuration: core + `voice.md` + `frameworks.md`, for
-short answers as well as sustained prose. Add relevant topic modules for the task. If
-an explicitly scoped research budget allows it, a core-only or partial-module control
-can localize a failure. Label it as an ablation; it does not assess the default runtime.
-Record which modules changed before attributing a difference to voice or frameworks.
+Record the files used for each case. Replays of legacy or version 1 packages
+use their own frozen inputs. Label any separately budgeted partial control as
+an ablation. It cannot establish performance of the default runtime.
 
-Report divergence qualitatively and on the key numbers. Large gaps mean the expression rules are
-wrong or too generic — revise `voice.md` first (it holds most of the system), then the "How I
-sound" section. Small gaps on averages but a missing modulation pattern is a real failure even if
-the averages match, because the modulation is the individuating part. `voice.md`'s measured
-baseline block should be the same numbers this test compares against; if they disagree, the module
-was written from estimates rather than from a run — fix that before reading anything into the gap.
+Report divergence qualitatively and on the key numbers. Check the baseline
+against reliable verbatim samples before attributing a gap to the persona.
+Trace failures to the relevant index, supporting depth or core instruction.
+Keep a missing modulation pattern visible even when averages match.
 
 ## 4. Discrimination test  (tests register separability — mandatory whenever `n_registers > 1`)
 

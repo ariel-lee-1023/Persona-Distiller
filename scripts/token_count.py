@@ -28,6 +28,8 @@ import os
 import re
 import sys
 
+DEFAULT_HAN, DEFAULT_LATIN = 1.0 / 0.6, 1.3
+
 HAN_RE = re.compile(r"[一-鿿]")
 KANA_RE = re.compile(r"[\u3040-\u30ff]")
 LATIN_RE = re.compile(r"[A-Za-z][A-Za-z'\-]*")
@@ -46,7 +48,7 @@ def iter_files(path):
                 yield os.path.join(root, name)
 
 
-def count(path, han_constant, latin_constant):
+def count(path, han_constant=DEFAULT_HAN, latin_constant=DEFAULT_LATIN):
     with open(path, encoding="utf-8", errors="replace") as fh:
         text = fh.read()
     han = len(HAN_RE.findall(text))
@@ -78,7 +80,7 @@ def main():
     args = ap.parse_args()
     if not os.path.exists(args.path):
         ap.error("path not found: %s" % args.path)
-    han_constant, latin_constant = 1.0 / 0.6, 1.3
+    han_constant, latin_constant = DEFAULT_HAN, DEFAULT_LATIN
     if args.calibrate:
         try:
             left, right = args.calibrate.split(",", 1)

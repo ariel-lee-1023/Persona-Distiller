@@ -13,6 +13,56 @@ measurements and their units; do not label an old runtime file invalid solely fo
 limit or claim the new allocation has already been implemented. A tool-rule change alone does
 not authorize rewriting existing personas.
 
+## Repair a known passage
+
+For an in-scope correction, open the sentence at the reported location and
+the original passage at its recorded locator. Follow the source far enough
+to see who spoke, who knew what, what prompted the remark and how the
+exchange ended. Distinguish events in sequence from a cause the author
+actually asserts. If the source is unavailable, keep the gap explicit.
+
+Correct the affected text first. Follow its uses into the core, indexes and
+linked sections. Reconcile each version with the same evidence, including
+the author's degree of certainty and any independent argument lost in the
+shorter account. Where a section joins unrelated occasions,
+[separate them](fixed-labels.md#choose-headings-by-occasion) within the
+current layout. Retarget affected links and existing reading
+records. A corrected index can still lead to the old error in a depth file.
+Leave unrelated passages, reading positions and historical snapshots intact.
+
+## Add a work without inventing prior coverage
+
+Check the [work map](question-map.md) before an update. The marker and map must
+agree. Repair a missing half or an inconsistent pair before using the package.
+Ordinary additions preserve the current layout.
+
+- **Unmapped legacy.** Neither marker nor map is present. In
+  `transworld-identity/additions.md` or an equivalent private note, record the work,
+  edition, inspected passages, exact destinations, other speakers and exclusions.
+  Give new passages short parentheticals. Leave unknown prior coverage unknown.
+- **Version 1.** Keep the existing question files, standing paths, marker and
+  version 1 reading record. Check with `--require-question-map`.
+- **Version 2.** Fold new material into the [fixed files](fixed-labels.md), update
+  each affected claim, cue and destination, and recheck the whole map.
+
+### Explicit migration to fixed labels
+
+Only on request, stage a separate copy. Inventory old paths, arguments, dates,
+conditions, voices, source traces, route selections and historical hashes. Check the
+underlying evidence before assigning a single destination to each contribution.
+Record old-to-new headings and reasons for omissions. Preserve conflicting accounts.
+A single old file may supply several functions. Merge repetitions across files.
+Do not turn a flat file into an index by renaming it. Write both syntheses and
+include the limits of what each can support.
+
+Update the core links, source trace and provenance together.
+Keep the old layout available for rollback outside the new runtime. Introduce
+`<!-- question-map: 2 -->` and map version 2 together. Verify the staged result
+with `--require-fixed-labels` and review the original passages before
+replacing the active version. Missing evidence leaves that migration pending.
+Preserve frozen runs and state which earlier findings still apply. This work
+does not authorize new recognition calls.
+
 ## Preserve the reader's encounter
 
 When revising the README, read [readme-experience.md](readme-experience.md). Inspect its
@@ -55,18 +105,14 @@ and the explicit-override rule, and reconcile current host/runtime language inst
 Preserve unrelated README prose and immutable historical records.
 
 Place the activation entry immediately after the language rule, following the same
-template. Require full default reading
-of the core, voice and framework modules before the first substantive response,
-including short answers. Briefly define each module's role; retain equivalent existing
-filenames by naming their actual paths. Reuse fully retained context and reload lost
-files after compaction. Keep topic/source modules conditional.
+template. In v2 require the full core and both standing indexes before even a
+short substantive reply. Name their paths and roles. Retain the actual standing
+paths for older layouts. Reuse complete context and reload any lost files.
+Choose additional material according to the case.
 
-Reconcile later core rules, reference introductions, README usage and host instructions
-that still make voice or frameworks optional. Preserve unrelated prose and historical
-records. Add both modules to every active standard recognition case's explicit reference
-list; the runner cannot infer them from prose. Changed loaded inputs invalidate affected
-assessment claims. Record actual applicability without rewriting frozen runs or launching
-new recognition calls beyond the authorized scope and budget.
+Reconcile conflicting activation rules in the core, references, README and host.
+Record which prior results are historical. Never edit frozen runs to grant
+new coverage or start a suite to fill a gap.
 
 ## Restore the core's first-person perspective
 
@@ -77,25 +123,74 @@ first person. Preserve supported reasoning, triggers, tradeoffs, revisions, exce
 and source links; adding "I" to commands is not enough. Clearly label technical rules
 and attribution separately, without inventing memories or appropriating another speaker.
 Do not convert all reference analysis to first person or rewrite immutable evidence.
-Check [natural use of sources in conversation](output-template.md#natural-use-of-sources-in-conversation)
-on an ordinary question and a request for evidence. Preserve effective existing wording
-and correct any gaps in the core's guidance for actual replies.
+Keep [natural use of sources](output-template.md#natural-use-of-sources-in-conversation)
+and precise attribution compatible in the actual core wording. Preserve effective prose.
 
-For C-series topic/source modules within the requested upgrade, apply the
+For depth files and older C-series modules within the requested upgrade, apply the
 [direct-statement reference contract](output-template.md#required-direct-statement-topic-references).
 Replace narrator-style reporting with the supported views and reasoning themselves,
 preserving conditions, source attribution and historical evidence. This does not
 require first-person autobiography or authorize changes to unrelated modules.
 
-Record the editorial decision and review the changed claims under the normal source
-check. Changed prose changes runtime inputs even when its underlying meaning survives;
-retain historical assessment scope and honor the existing evaluation authorization.
+For an in-scope biography update, check whether an index of people or a list of
+maxims displaced [the author's wider arguments](biographical-arguments.md).
+Recover missing reasoning from the supplied passages within the reading budget.
+Preserve useful case entries and link the broader questions. Record gaps where
+the original passage cannot be checked.
+
+Record the editorial decision in the existing provenance. Keep earlier
+assessments attached to their original inputs. No evaluation is due.
 This rule does not turn a README-only task into a runtime rewrite or authorize batch
 changes to unrelated personas.
 
+## Clear superseded material
+
+Every substantive upgrade includes housekeeping in the same pass, including
+resumed upgrades and legacy imports. Inspect the whole target, including the
+root, hidden files, aliases, `references/`, scripts, host instructions and both
+ledger names. Do this before drafting over old paths. Compare with the active
+layout, work map and actual incoming links. Check Git status and distinguish
+local edits and other work in progress. Keep a recoverable baseline in Git history
+or outside the deliverable, including unique uncommitted material.
+
+Handle the easy cases immediately. If only a Finder file remains in an old
+ledger, remove that confirmed residue and the empty directory. Never create
+a migration just to move junk. A regular `.DS_Store` under `references/` is
+local metadata. Exclude it from Git and runtime. A symlink, directory, explicit
+link or mapped contribution under that name remains an error.
+
+**Decide by content and dependencies.** Retain an item serving a current function.
+Migrate a unique contribution with its source, qualifications and attribution.
+Retire a superseded path after its replacement is complete. Age, name, absence
+of an inbound Markdown link or presence in an old directory alone proves nothing.
+A useful unlinked reading log can be the only record of a partial book.
+
+| What the older tree contains | What to do during the upgrade |
+| --- | --- |
+| Old `fidelity-ledger/` beside `transworld-identity/` | Compare by relative path and bytes. Rescue unique records such as `episodic.md`. For differing `provenance.md` files reconcile the distinct facts, preserve both originals and retarget active links. Remove the verified empty shell, including incidental Finder metadata. Keep only one live ledger. |
+| Root `fidelity.json` or another repeated artifact | If identical to the preserved record, redirect live references and remove the redundant copy. Preserve divergent results with their dates and input scope. |
+| Old `voice.md`, `frameworks.md`, clusters, question files, superseded aliases or generated copies | Respect the current version. On authorized conversion, transfer each supported insight to its heading, repair routes and remove superseded copies. Never delete the standing files of an active legacy or v1 edition. Preserve the real discovery link. |
+| Obsolete test plans, profiles, grading prompts, judge outputs, stale score summaries, abandoned runners or CI jobs | Remove retired steps from active instructions, automation and status. Discard confirmed disposable intermediates. Retain distinct historical findings and frozen inputs in their original dependency tree. Preserve needed evidence for still-applicable reviews. Move loose historical-only records to existing history when dependencies allow. |
+| `persona_work/`, caches, temporary exports, backups, logs or empty directories | Inspect contents first. Preserve unique originals, reading progress and necessary indexes. Move private source and scratch outside the delivery tree to verified storage. Remove confirmed junk and empty directories. Respect unrelated user files and concurrent work. |
+
+Update affected links in the skill, both indexes, README, host files, scripts,
+automation and live records. Search for remaining active references including
+relative paths and implicit loader conventions. Compare duplicate bytes and
+verify the destination and meaning of transferred content before removing the old
+path. Never follow a symlink to remove its target. Do not rewrite immutable
+runs, historical citations, migration originals or unrelated Git history.
+
+Finish cleanup, do not just list it. Check the resulting tree, active links and
+diff in the same offline pass. Unchanged repeats have nothing to remove. Keep an
+uncertain item intact and name the conflict only if unresolved. Continue all
+independent changes. Mention material moves and exceptions in existing provenance
+or the delivery summary. No extra inventory file, evaluation or approval round.
+
 ## Relocate evidence without rewriting history
 
-The only canonical evidence directory is `transworld-identity/`. Run:
+The only live evidence directory is `transworld-identity/`. The relocation
+helper copies every retained file. It cannot decide obsolescence or merge
+different texts. First resolve the items above. For an actual relocation use
 
 ```bash
 python3 scripts/migrate_identity.py /path/to/persona
@@ -116,7 +211,7 @@ operational copies. Before changing one, migration preserves its exact bytes and
 mode under `migrations/<id>/originals/`, and records original/current paths and hashes in
 `operational_updates`. Historical scripts within those reserved trees stay unchanged.
 Legacy paths to changed operational scripts resolve to the preserved originals; current
-canonical paths select the working copies. Execute the current audit after migration.
+canonical paths select the working copies. Use only applicable offline integrity checks. Retire obsolete audit entry points.
 Running migration on an already renamed directory can repair its remaining operational
 scripts without creating another evidence tree.
 
@@ -131,32 +226,21 @@ existing supplied material, within the source boundary. Preserve nuanced voice a
 scope. Explain dated verdicts, changes in evidence, exceptions and modern extrapolation.
 Do not add material to satisfy a quota or turn inconclusive results into apparent support.
 
-For every previous result record: applicable unchanged; historical evidence useful to
-unchanged modules; superseded for changed inputs/protocol; or incomplete/unavailable.
-Never invent missing fields or reinterpret an old score as the new recognition score.
+## Resume under the current standard
 
-| Change | Smallest check path |
-| --- | --- |
-| Rename/links/metadata, actual model inputs unchanged | Structural/path checks and applicability mapping; zero new answers |
-| README-only prose, all recognition inputs unchanged | Preserve current assessment applicability; editorial/link checks, zero new recognition calls |
-| First adoption of recognition | Review retained/changed core claims, then three-case bounded recognition |
-| Fully reusable current recognition run | Reuse valid artifacts and check changed structure |
-| Changed recognition inputs | Replace affected artifacts within the shared eight-call budget |
+Resume at the last actual reading locator. Skip outstanding test tasks, old
+deadlines, pending judges and retry budgets. Prior results remain historical,
+including any earlier Candidate label. Do not mass-convert prior reports. A
+README or path-only change preserves the scope of a still-applicable result.
+A source or runtime change requires an updated editorial conclusion grounded
+in the affected passages. No new persona answers are needed.
 
-Each new assessment version freezes inputs before outputs. Use the same workflow
-ledger for resume/repair; never create another ledger to reset its budget. Later,
-separately scoped work has a new recorded contract and may import matching successful
-calls with their original lineage; see `workflow.py import-calls`. Import does not
-change historical records or certify changed dependencies.
-
-Finish with current hashes, changed modules, added evidence, claim decisions,
-relocation and applicability in `transworld-identity/`. Patch the README's actual
-Candidate or Standard accepted status and affected limitations without replacing its
-opening. Translate incomplete assessment into useful expectations and keep endpoint,
-call allowance and migration details in linked records. Place use-affecting limitations
-beside their promises and avoid duplicating them without a distinct purpose. Historical
-research remains historical. Completion does not require inventing a pass or obtaining
-fresh held-out sources. Publication follows the user's authorization, not this migration document.
+For [offline completion](standard-workflow.md#finish-offline), explicitly reuse a
+valid source note or detailed review where applicable. A prior inconclusive
+comparison alone cannot hold back the new edition. Preserve the previous report
+bytes before writing current status. Update only the affected README statements
+and links. A genuine unresolved coverage or attribution gap still matters.
+Keep publication within the user's authorization.
 
 ## Redistribute reconstruction scope (structure revision 2)
 
@@ -170,7 +254,7 @@ for every material passage. This is editorial judgment, not keyword classificati
 
 Reconcile an existing reconstruction account deliberately, preserving disagreements
 and both original versions. Remove scope loading from core and host instructions,
-update active plans to revision 2 with explicit case references, then remove the old
+update any independently commissioned active study only within its scope, then remove the old
 file after accounting for incoming links. Never leave a runtime redirect or symlink
 into assessment. An independently useful optional operational module may still use
 the basename `scope.md`; no replacement mandatory file is required.
@@ -202,11 +286,6 @@ or stale bytes stop before mutation. Reapplying a completed unchanged mapping is
 no-op. Source review must still confirm the meaning and sufficiency of redistribution;
 mechanical coverage cannot prove that a philosophical condition survived correctly.
 
-Removing injected scope generally changes persona requests, even after semantic
-redistribution. Preserve old answers as history; reuse only complete matching requests
-and configurations, including unchanged controls. Judge-only evidence changes can
-reuse matching answers but require new judgments. README or unused maintainer edits
-require zero model calls. Never drop an old dependency to manufacture a match.
-A layout migration can finish without new recognition and should report Candidate
-when no applicable pass remains. Any further assessment retains the eight-call budget
-and explicit additional-budget rules; there is no automatic research escalation.
+Prior results retain their original dependencies and coverage. Keep a change of
+inputs visible in provenance. A layout migration needs no behavioral run, answer
+reuse calculation, grading or new budget for ordinary completion.

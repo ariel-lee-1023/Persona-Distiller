@@ -1,6 +1,9 @@
 # Bounded machine recognition
 
-Prepare cases and a source-backed profile during production. This is an internal
+**Only for a separately requested study with a fixed budget.** Ordinary distillation
+ends with [offline delivery](standard-workflow.md#finish-offline). No comparison runs.
+
+Prepare cases and a source-backed profile for the commissioned study. This is an internal
 diagnostic suite, not an independent held-out experiment. Freeze/hash all inputs
 before observing answers. Later criterion changes create a new version.
 
@@ -21,12 +24,13 @@ explicitly. Do not copy source questions whose answers are in runtime references
 
 Generate one persona answer and one competent generic-assistant control per case in
 six separate fresh contexts. Give both the same scenario facts, tools and length limit.
-Only the persona receives runtime instructions. Every standard persona case receives
-the complete core, voice and framework modules required by its activation entry, plus
-relevant topic/source modules. List both default modules explicitly in each case's
-`references`; the runner uses that list and has no file-reading tools. Core-only or
-partial-module diagnostics do not assess the default runtime and require their own
-scope and budget. Neither condition receives assessment artifacts.
+Only the persona receives runtime instructions. The runner adds the full core.
+For [fixed labels](fixed-labels.md) include both `references/framework/index.md`
+and `references/voice/index.md` in every case's explicit `references`. Choose
+further files by need. Across the three cases, exercise at least one depth file
+per populated side. In older projects include the existing standing files and
+relevant topics. The runner cannot follow links during an answer. Preserve the
+actual inputs for historical replay. Neither condition receives assessment artifacts.
 The control must be competent. This comparison does not test a minimal persona prompt.
 
 Request no self-identification. Preserve originals; narrowly conceal remaining literal
@@ -81,7 +85,7 @@ of human acceptance, and three cases do not establish all-domain performance.
 
 ## Frozen records and enforcement
 
-Use [standard-workflow.md](standard-workflow.md) for the executable interface. All
+Use [commissioned comparison](commissioned-comparison.md) for the executable interface. All
 retries, delegates and repair retests share eight calls. No evaluation planning agents.
 At most one targeted repair; after eight calls save corrections, invalidate affected
 results, and deliver current status without automatic retesting.

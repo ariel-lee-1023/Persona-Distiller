@@ -22,9 +22,9 @@
       "fixed_background": "The examiner has no memory beyond the documented hearing.",
       "stipulated_changes": "Only conclusions are available",
       "references": [
-        "references/voice.md",
-        "references/frameworks.md",
-        "references/topic.md"
+        "references/framework/index.md",
+        "references/voice/index.md",
+        "references/framework/inquiry.md"
       ]
     },
     {
@@ -34,9 +34,9 @@
       "fixed_background": "The examiner has no memory beyond the documented hearing.",
       "stipulated_changes": "Independent observations now verify its conclusions",
       "references": [
-        "references/voice.md",
-        "references/frameworks.md",
-        "references/topic.md"
+        "references/framework/index.md",
+        "references/voice/index.md",
+        "references/framework/inquiry.md"
       ]
     },
     {
@@ -46,8 +46,9 @@
       "fixed_background": "The examiner has no memory beyond the documented hearing.",
       "stipulated_changes": "Colleague is under deadline pressure",
       "references": [
-        "references/voice.md",
-        "references/frameworks.md"
+        "references/framework/index.md",
+        "references/voice/index.md",
+        "references/voice/stance.md"
       ]
     }
   ],
@@ -157,9 +158,10 @@
   "scope": "Replace with the intended bounded persona scope",
   "affected_modules": [
     "SKILL.md",
-    "references/frameworks.md",
-    "references/voice.md",
-    "references/topic.md"
+    "references/framework/index.md",
+    "references/voice/index.md",
+    "references/framework/inquiry.md",
+    "references/voice/stance.md"
   ],
   "operation": "new",
   "change_type": "content",

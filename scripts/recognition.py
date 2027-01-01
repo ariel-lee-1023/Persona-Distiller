@@ -82,5 +82,9 @@ def assess(judges, cases, evidence_ids, verified_material_defect=False):
             'limitation': 'Provisional engineering thresholds, not probability of human acceptance; three internal diagnostic cases.'}
 
 
-def delivery_status(package, source, recognition):
-    return 'standard_accepted' if (package, source, recognition) == ('passed', 'passed', 'passed') else 'candidate'
+def delivery_status(package, source, *, commissioned_recognition=None):
+    """Only an explicitly commissioned comparison has a third condition."""
+    ready = package == source == 'passed'
+    if commissioned_recognition is not None:
+        ready = ready and commissioned_recognition == 'passed'
+    return 'standard_accepted' if ready else 'candidate'
